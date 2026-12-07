@@ -9,21 +9,21 @@ ROOT = Path(__file__).resolve().parent
 CHAPTERS = [
     ('Opening','Opening and history',15,'A',['01_title','02_history']),
     ('JordanStatement','The Jordan Curve Theorem',55,'A',['03_simple_closed_curve','06a_formal_theorem','06_jordan_statement']),
-    ('KochMotivation','The difficulty and proof route',100,'A',['03a_jagged','04_koch','04a_osgood','04b_osgood_distinction','05_challenge','07_proof_route','07a_tools_preview','07b_proof_questions']),
-    ('CircleLoops','Circle loops and integers',50,'A',['08_circle_integer','09_lift_integer','09a_path_multiplication','09b_circle_use']),
+    ('KochMotivation','The difficulty and proof route',80,'A',['03a_jagged','04_koch','04a_osgood','04b_osgood_distinction','05_challenge','07_proof_route','07a_tools_preview','07b_proof_questions']),
+    ('CircleLoops','Circle loops and integers',40,'A',['08_circle_integer','09_lift_integer','09a_path_multiplication','09b_circle_use']),
     ('SphereLoops','Simply connected spheres',10,'A',['12_simply_connected']),
-    ('StereographicProjection','Stereographic projection',55,'A',['13_stereographic','13a_projection_inverse','14_two_punctures','14a_arbitrary_punctures']),
-    ('DeformationRetract','Deformation retraction',45,'A',['15b_retraction_definition','15_retraction_in_motion','15a_retract_theorem','16_group_chain']),
-    ('JordanSeparation','Jordan separation proof sketch',70,'A',['16a_separation_assumption','16b_separation_loop','16c_separation_contradiction']),
+    ('StereographicProjection','Stereographic projection',45,'A',['13_stereographic','13a_projection_inverse','14_two_punctures','14a_arbitrary_punctures']),
+    ('DeformationRetract','Deformation retraction',40,'A',['15b_retraction_definition','15_retraction_in_motion','15a_retract_theorem','16_group_chain']),
+    ('JordanSeparation','Jordan separation proof sketch',75,'A',['16a_separation_assumption','16b_separation_loop','16c_separation_contradiction']),
     ('ArcNonseparation','Arcs do not separate',50,'A',['17a_arc_definition','17_arc_nonseparation','17b_combined_tools']),
-    ('TwoArcs','Split the curve',50,'B',['18_intersection','19_union','19a_combined_facts']),
-    ('NoThirdComponent','Rule out a third component',175,'B',['20e_open_components','20d_overlap_hypotheses','20b_overlap_a','20c_overlap_c','20_three_components','21_trivial_intersection','20a_infinite_order','22_integer_contradiction','22a_exactly_two']),
-    ('CommonBoundary','Prove the common boundary',125,'B',['22b_boundary_homework','23_short_arc','24_boundary_crossing','25_closed_boundary','26_common_boundary']),
-    ('WindingApplication','Winding and applications',90,'B',['26a_planar_regions','27_winding_inside','28_winding_outside','28a_winding_theorem','29_application','29a_motion_planning']),
-    ('Closing','References and animation credit',10,'B',['30_closing']),
+    ('TwoArcs','Split the curve',40,'B',['18_intersection','19_union','19a_combined_facts']),
+    ('NoThirdComponent','Rule out a third component',165,'B',['20e_open_components','20d_overlap_hypotheses','20b_overlap_a','20c_overlap_c','20_three_components','21_trivial_intersection','20a_infinite_order','22_integer_contradiction','22a_exactly_two']),
+    ('CommonBoundary','Prove the common boundary',120,'B',['22b_boundary_homework','23_short_arc','24_boundary_crossing','25_closed_boundary','26_common_boundary']),
+    ('WindingApplication','Winding and applications',78,'B',['26a_planar_regions','27_winding_inside','28_winding_outside','28a_winding_theorem','29_application','29a_motion_planning']),
+    ('Closing','References and animation credit',7,'B',['30_closing']),
 ]
-assert sum(c[2] for c in CHAPTERS)==900
-assert all(sum(c[2] for c in CHAPTERS if c[3]==speaker)==450 for speaker in ['A','B'])
+assert sum(c[2] for c in CHAPTERS)==820
+assert all(sum(c[2] for c in CHAPTERS if c[3]==speaker)==410 for speaker in ['A','B'])
 
 
 def main():
