@@ -1,0 +1,20 @@
+.DS_Store
+.venv/
+__pycache__/
+**/media/
+**/artifacts/
+**/build/
+*.log
+
+# Local narration and review records
+jordan-curve/CONTENT.md
+jordan-curve/REVIEW.md
+jordan-curve/PROJECT_NOTES.md
+.env
+.env.*
+
+jordan-curve/NARRATION.md
+jordan-curve/narration.json
+
+# Local presentation attribution
+jordan-curve/credits.json

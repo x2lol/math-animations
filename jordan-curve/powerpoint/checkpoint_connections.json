@@ -1,0 +1,148 @@
+{
+  "01_title": [],
+  "02_history": [],
+  "03_simple_closed_curve": [],
+  "06a_formal_theorem": [],
+  "06_jordan_statement": [],
+  "03a_jagged": [],
+  "04_koch": [],
+  "04a_osgood": [],
+  "04b_osgood_distinction": [],
+  "05_challenge": [],
+  "07_proof_route": [
+    "Rule out one component.",
+    "Rule out three or more.",
+    "Prove the common boundary."
+  ],
+  "07a_tools_preview": [
+    "U ∩ V = S² − C",
+    "U ∪ V = S² − {p,q}",
+    "Study the intersection through loops in the union."
+  ],
+  "07b_proof_questions": [],
+  "08_circle_integer": [],
+  "09_lift_integer": [],
+  "09a_path_multiplication": [],
+  "09b_circle_use": [
+    "Known: π₁(S¹) ≅ ℤ.",
+    "Needed: π₁(S² − {p,q}).",
+    "Projection and retraction will connect them."
+  ],
+  "12_simply_connected": [],
+  "13_stereographic": [],
+  "13a_projection_inverse": [],
+  "14_two_punctures": [],
+  "14a_arbitrary_punctures": [
+    "π₁(S² − {p,q}) ≅ π₁(ℝ² − {0})",
+    "Next reduce the punctured plane to a circle."
+  ],
+  "15b_retraction_definition": [],
+  "15_retraction_in_motion": [],
+  "15a_retract_theorem": [],
+  "16_group_chain": [
+    "π₁(X) ≅ ℤ",
+    "This is the obstruction used twice:",
+    "against one component and against three."
+  ],
+  "17a_arc_definition": [],
+  "17_arc_nonseparation": [],
+  "17b_combined_tools": [
+    "At least two is proved.",
+    "Arc complements provide paths.",
+    "Use them to rule out a third."
+  ],
+  "18_intersection": [],
+  "19_union": [],
+  "19a_combined_facts": [
+    "Paths in U and V are available.",
+    "The union has group ℤ.",
+    "Can their intersection have a third component?"
+  ],
+  "20e_open_components": [
+    "Components of S² − C are open here.",
+    "We may group them into the open sets required by 63.1."
+  ],
+  "20d_overlap_hypotheses": [
+    "A disconnected intersection forces special loop classes in X."
+  ],
+  "20b_overlap_a": [
+    "Cross between the two parts and return.",
+    "The resulting loop has infinite order."
+  ],
+  "20c_overlap_c": [
+    "The second loop uses points in A.",
+    "Its powers share only e with powers of f."
+  ],
+  "20_three_components": [
+    "Assume at least three components.",
+    "Choose A₁, A₂ and the remaining union B.",
+    "The available paths construct f and g."
+  ],
+  "21_trivial_intersection": [
+    "Use (A₁ ∪ A₂) and B.",
+    "[f] has infinite order.",
+    "⟨[f]⟩ ∩ ⟨[g]⟩ = {e}"
+  ],
+  "20a_infinite_order": [
+    "Regroup as A₁ and (A₂ ∪ B).",
+    "63.1(a) now applies to g.",
+    "Both cyclic subgroups are nontrivial."
+  ],
+  "22_integer_contradiction": [
+    "In ℤ, two nonzero cyclic subgroups share a nonzero multiple.",
+    "This contradicts their trivial intersection."
+  ],
+  "22a_exactly_two": [
+    "At least two and no third:",
+    "exactly two components.",
+    "Still to prove: both boundaries equal C."
+  ],
+  "22b_boundary_homework": [
+    "Points off C lie inside open components.",
+    "Neither boundary can contain them."
+  ],
+  "23_short_arc": [
+    "Now prove C ⊂ bd W₁.",
+    "U is a neighborhood of x here.",
+    "Choose the short arc C₁ inside U."
+  ],
+  "24_boundary_crossing": [
+    "Avoid C₂.",
+    "Any exit through C must lie in C₁ ⊂ U."
+  ],
+  "25_closed_boundary": [
+    "Every neighborhood meets bd W₁.",
+    "Closedness turns this approximation into membership."
+  ],
+  "26_common_boundary": [
+    "Repeat for W₂.",
+    "bd W₁ = C = bd W₂.",
+    "Together with exactly two components, this proves 63.4."
+  ],
+  "26a_planar_regions": [],
+  "27_winding_inside": [],
+  "28_winding_outside": [],
+  "28a_winding_theorem": [
+    "§65 builds on separation with further arguments.",
+    "The winding number is 0 outside and ±1 inside."
+  ],
+  "29_application": [
+    "Point containment uses the two regions.",
+    "For polygons, winding gives an inside test."
+  ],
+  "29a_motion_planning": [],
+  "30_closing": [],
+  "16a_separation_assumption": [
+    "Assume one component.",
+    "The intersection U ∩ V would be path connected."
+  ],
+  "16b_separation_loop": [
+    "Loops from U and V become trivial in X.",
+    "The connecting arc lets us apply 61.2."
+  ],
+  "16c_separation_contradiction": [
+    "59.1 would make π₁(X) trivial.",
+    "But π₁(X) ≅ ℤ.",
+    "At least two components."
+  ]
+}

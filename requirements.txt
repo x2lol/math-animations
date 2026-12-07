@@ -1,0 +1,5 @@
+manim==0.22.1
+reportlab==4.4.9
+av==19.0.2
+Pillow==13.0.0
+numpy==2.5.5
