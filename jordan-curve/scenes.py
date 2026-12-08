@@ -57,7 +57,7 @@ def omitted(point, color=RED):
 
 CITATIONS = {
     'Opening': 'Munkres, Chapter 10 and §61 introductions',
-    'KochMotivation': 'Munkres, §61, p. 379',
+    'ProofRoute': 'Munkres, Theorems 61.3, 63.1, 63.2 and 63.4',
     'JordanStatement': 'Definition: Munkres, §61, p. 379     Theorem 63.4, p. 390',
     'CircleLoops': 'π₁(S¹) ≅ ℤ: covered in class     Helix and lifting: Munkres, §§53–54',
     'SphereLoops': 'Definition: Munkres, §52     Sphere theorem: Theorem 59.3, p. 369',
@@ -181,21 +181,8 @@ class Opening(TalkScene):
         self.play(FadeIn(desc),run_time=1);self.wait(2);self.still('02_history')
 
 
-class KochMotivation(TalkScene):
+class ProofRoute(TalkScene):
     def construct(self):
-        self.cue('Why is the theorem not as obvious as it seems?',hold=.5)
-        self.cite('Koch: Vuorinen, §2.25(1)     Osgood (1903); Nasso and Volčič, §5')
-        jag=path(jagged_polygon()*.55+LEFT*4.1,BLUE,2,True)
-        koch=path(koch_polygon(0)*.65,BLUE,2,True)
-        osgood=path(2.5*(osgood_polygon(1)-[.5,.5,0])+RIGHT*4.2,TEAL,2,True)
-        self.play(Create(jag),Create(koch),Create(osgood),run_time=1.5)
-        names=VGroup(*[label(t,[x,-2,0],size=26,width=3.7) for t,x in [('Jagged polygon',-4.1),('Koch snowflake',0),('Osgood curve',4.2)]])
-        self.play(FadeIn(names),run_time=.7)
-        for n in range(2,7):
-            self.play(Transform(koch,path(koch_polygon(min(n,5))*.65,BLUE,1.4,True)),Transform(osgood,path(2.5*(osgood_polygon(n)-[.5,.5,0])+RIGHT*4.2,TEAL,1.1,True)),run_time=.75)
-        note=label('Finite approximations shown; the limiting Osgood trace has positive area.',[0,-2.85,0],size=25,width=12.5)
-        self.play(FadeIn(note),run_time=.7);self.wait(3);self.still('04_examples')
-        self.play(*[FadeOut(m) for m in [jag,koch,osgood,names,note]],run_time=.7)
         self.cite('Munkres, Theorems 61.3, 63.1, 63.2 and 63.4')
         self.cue('Proof structure',hold=.5)
         self.statement('Step 1: precisely two components.\n61.3 gives at least two; 63.1 excludes a third.\n\nStep 2: bd W₁ = C = bd W₂.\n63.2 supplies paths avoiding a prescribed arc.',pos=ORIGIN,width=12,size=31,hold=3)
@@ -448,19 +435,21 @@ class LoopTheorem(TalkScene):
         center=LEFT*3.4
         a=center+DOWN*1.65;b=center+UP*1.65;ap=center+DOWN*.95
         t=np.linspace(0,1,121)
-        alpha=np.array([a+[-1.55*np.sin(PI*u),3.3*u,0] for u in t])
-        beta=np.array([b+[1.55*np.sin(PI*u),-3.3*u,0] for u in t])
-        gamma=np.array([a+[-.52*np.sin(PI*u),.7*u,0] for u in t])
-        delta=np.array([ap+[.52*np.sin(PI*u),-.7*u,0] for u in t])
+        alpha=np.array([center+[-1.55*np.sin(PI*u),-1.65*np.cos(PI*u),0] for u in t])
+        beta=np.array([center+[1.55*np.sin(PI*u),1.65*np.cos(PI*u),0] for u in t])
+        gamma=np.array([center+[-.62*np.sin(PI*u),-1.3-.35*np.cos(PI*u),0] for u in t])
+        delta=np.array([center+[.62*np.sin(PI*u),-1.3+.35*np.cos(PI*u),0] for u in t])
         strips=VGroup(path(alpha,BLUE,30).set_stroke(opacity=.16),path(beta,GOLD,30).set_stroke(opacity=.16),path(gamma,BLUE,26).set_stroke(opacity=.16),path(delta,GOLD,26).set_stroke(opacity=.16))
         patches=VGroup(neighborhood(a,.22,TEAL),neighborhood(ap,.22,TEAL),neighborhood(b,.25,YELLOW))
-        labels=VGroup(label('a',a+DOWN*.4,size=25),label("a'",ap+RIGHT*.8,size=25),label('b',b+UP*.4,size=25),label('A',a+LEFT*.7,size=26,color=TEAL),label('A',ap+LEFT*.85,size=26,color=TEAL),label('B',b+RIGHT*.65,size=26,color=YELLOW),label('U',center+LEFT*2,size=29,color=BLUE),label('V',center+RIGHT*2,size=29,color=GOLD))
-        self.play(FadeIn(strips),Create(patches),FadeIn(labels),run_time=1.5)
+        labels=VGroup(label('a',a+DOWN*.4,size=25),label("a'",ap+RIGHT*.85+UP*.3,size=25),label('b',b+UP*.4,size=25),label('A',center+[-2.1,-1.3,0],size=30,color=TEAL),label('B',b+RIGHT*.65,size=26,color=YELLOW),label('U',center+LEFT*2,size=29,color=BLUE),label('V',center+RIGHT*2,size=29,color=GOLD))
+        group_mark=path([center+[-1.55,-.71,0],center+[-1.75,-.71,0],center+[-1.75,-1.89,0],center+[-1.55,-1.89,0]],TEAL,1.5)
+        points=VGroup(*[Dot(point,color=WHITE,radius=.045) for point in [a,ap,b]])
+        self.play(FadeIn(strips),Create(patches),FadeIn(labels),Create(group_mark),FadeIn(points),run_time=1.5)
         self.statement('X = U ∪ V, with U and V open\nU ∩ V = A ∪ B\nA, B disjoint, nonempty, open\n\nα: a → b in U; β: b → a in V\na ∈ A; b ∈ B; f = α ∗ β',size=26,hold=3)
         fa=self.trace(alpha,BLUE,2);fb=self.trace(beta,GOLD,2)
         flabels=VGroup(label('α',center+[-1.9,.7,0],size=27,color=BLUE),label('β',center+[1.9,.7,0],size=27,color=GOLD))
         self.play(FadeIn(flabels),run_time=.7)
-        caption=label('Schematic open strips; A may be disconnected.',center+DOWN*2.6,size=21,width=5.9,color=GREY)
+        caption=label('A is the union of the two lower overlap pieces.',center+DOWN*2.6,size=21,width=5.9,color=GREY)
         self.play(FadeIn(caption),run_time=.7);self.wait(3);self.still('20d_overlap_hypotheses')
         self.statement('(a) ⟨[f]⟩ is infinite cyclic.\n\n[f]<sup>m</sup> ≠ e for every integer m ≠ 0.\n\nNo nonzero repetition of f\ncontracts to the constant loop.',size=28,hold=3)
         traveler=Dot(a,color=YELLOW)
@@ -470,7 +459,7 @@ class LoopTheorem(TalkScene):
         self.statement("γ: a → a' in U; δ: a' → a in V\na' ∈ A; g = γ ∗ δ\n\n(c) ⟨[f]⟩ ∩ ⟨[g]⟩ = {e}\n\nA common power can only be e.\nThis does not assert [g] = e.",size=27,hold=3)
         self.play(fa.animate.set_stroke(opacity=.3),fb.animate.set_stroke(opacity=.3),run_time=.7)
         self.trace(gamma,BLUE,1.5);self.trace(delta,GOLD,1.5)
-        self.play(FadeIn(label('γ',a+[-.78,.3,0],size=24,color=BLUE)),FadeIn(label('δ',a+[.78,.3,0],size=24,color=GOLD)),run_time=.7)
+        self.play(FadeIn(label('γ',a+[-.9,.6,0],size=24,color=BLUE)),FadeIn(label('δ',a+[.9,.6,0],size=24,color=GOLD)),run_time=.7)
         self.wait(3);self.still('20c_overlap_c')
 
 
@@ -759,13 +748,12 @@ class Closing(TalkScene):
         self.cue('References and animation credit',hold=.5)
         entries=[
             ('Topology','Munkres · Topology, 2nd ed.\n§§52–54, 58–59, 61, 63, 65'),
-            ('Examples','Vuorinen (2003), §2.25(1) · Koch snowflake\nOsgood (1903) · A Jordan Curve of Positive Area\nNasso and Volčič · Area-filling curves, §5'),
             ('Applications','NIST DLMF · §1.9(iii); W3C · SVG 2\nLaValle · Planning Algorithms, §6.2\nChan, Sandberg and Vese (2000)'),
             ('Software','The Manim Community Developers\nManim v0.22.1 · manim.community\ngithub.com/ManimCommunity/manim'),
             ('Animations','Bilol Abdilxayev · math-animations\ngithub.com/x2lol/math-animations'),
         ]
         allrows=VGroup()
         for i,(head,body) in enumerate(entries):
-            col=i//3;row=i%3;x=-3.45 if col==0 else 3.45;y=2.15-row*1.65
+            col=i//2;row=i%2;x=-3.45 if col==0 else 3.45;y=1.8-row*2.6
             allrows.add(label(head,[x,y,0],size=27,color=BLUE,width=6),label(body,[x,y-.85,0],size=21,width=6))
         self.play(FadeIn(allrows),run_time=1.5);self.wait(3);self.still('30_closing')

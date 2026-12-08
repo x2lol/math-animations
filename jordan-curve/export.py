@@ -8,7 +8,7 @@ from reportlab.lib.utils import ImageReader
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = [('Opening', 'Opening and history', 15, 'A', ['01_title', '02_history']),
     ('JordanStatement', 'The Jordan Curve Theorem', 40, 'A', ['03_simple_closed_curve', '06a_formal_theorem', '06_jordan_statement']),
-    ('KochMotivation', 'Examples and proof route', 35, 'A', ['04_examples', '07_proof_route']),
+    ('ProofRoute', 'Proof route', 15, 'A', ['07_proof_route']),
     ('ProofTools', 'The fundamental group needed in the proof', 40, 'A', ['16a_punctured_plane', '16_group_chain']),
     ('JordanSeparation', 'At least two components', 20, 'A', ['16_separation_theorem']),
     ('ArcNonseparation', 'Paths in arc complements', 25, 'A', ['17_arc_nonseparation']),
@@ -21,7 +21,7 @@ CHAPTERS = [('Opening', 'Opening and history', 15, 'A', ['01_title', '02_history
     ('RoboticsApplication', 'Application: robotics', 35, 'B', ['29_robotics']),
     ('SegmentationApplication', 'Application: image segmentation', 35, 'B', ['29_segmentation']),
     ('Closing', 'References and animation credit', 10, 'B', ['30_closing'])]
-assert sum(c[2] for c in CHAPTERS) == 800
+assert sum(c[2] for c in CHAPTERS) == 780
 
 
 def main():

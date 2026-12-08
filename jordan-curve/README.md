@@ -28,7 +28,7 @@ Render one chapter:
 Render the full sequence and export the PDF and review player:
 
 ```sh
-../.venv/bin/python -m manim --progress_bar none scenes.py Opening JordanStatement KochMotivation ProofTools JordanSeparation ArcNonseparation LoopTheorem TwoArcs NoThirdComponent CommonBoundary ComplexAnalysis GraphicsApplication RoboticsApplication SegmentationApplication Closing
+../.venv/bin/python -m manim --progress_bar none scenes.py Opening JordanStatement ProofRoute ProofTools JordanSeparation ArcNonseparation LoopTheorem TwoArcs NoThirdComponent CommonBoundary ComplexAnalysis GraphicsApplication RoboticsApplication SegmentationApplication Closing
 ../.venv/bin/python export.py
 ```
 
@@ -40,7 +40,7 @@ The output is 1920 × 1080 at 30 fps. Movies are written to `media/videos/scenes
 ../.venv/bin/python powerpoint/checkpoints.py
 ```
 
-This produces 35 clips and `artifacts/checkpoints.json`. At proof checkpoints, a plain list explains the connection after the main movement stops. After at least 2.5 seconds of fully visible list time, a white dot near the upper right corner signals readiness to advance. The list remains visible. Introductory checkpoints without a list end with the same dot. Recollection is compressed to leave time for the proof. Playback duration is recorded in the generated manifest; a live talk also needs time to finish narration and change checkpoints.
+This produces 34 clips and `artifacts/checkpoints.json`. At proof checkpoints, a plain list explains the connection after the main movement stops. After at least 2.5 seconds of fully visible list time, a white dot near the upper right corner signals readiness to advance. The list remains visible. Introductory checkpoints without a list end with the same dot. Recollection is compressed to leave time for the proof. Playback duration is recorded in the generated manifest; a live talk also needs time to finish narration and change checkpoints.
 
 The compositor currently uses the macOS font `/System/Library/Fonts/Supplemental/STIXTwoMath.otf` for mathematical symbols absent from CMU Serif. On other platforms, change `MATH_FONT` in `powerpoint/completion.py` to an installed serif math font. The Manim chapters themselves do not depend on this path.
 
@@ -58,6 +58,6 @@ The resulting `artifacts/Jordan-Curve-Checkpoints.pptx` embeds the clips, starts
 
 ## Mathematical scope
 
-These are illustrations supported by the stated results, not computational proofs of the general theorems. The optional study scene SphereLoops shows one contraction. Jordan separation (61.3), arc nonseparation (63.2) and the relevant parts of Theorem 63.1 are stated inputs. Step 1 follows the construction, notation and common powers argument in Munkres 63.4. A punctured plane retracts onto a circle but is not homeomorphic to it. Finite Koch and Osgood approximations illustrate limiting curves. Theorem 63.1 diagrams adapt the base diagrams of Figures 63.1 and 63.2; the boundary layout follows Figure 63.4. The hypothetical third component configuration is labeled as an assumption. Winding uses additional results after §63. Four applications cover complex analysis, graphics, planar motion planning and image segmentation; the analytic and algorithmic conclusions need their additional hypotheses.
+These are illustrations supported by the stated results, not computational proofs of the general theorems. The optional study scene SphereLoops shows one contraction. Jordan separation (61.3), arc nonseparation (63.2) and the relevant parts of Theorem 63.1 are stated inputs. Step 1 follows the construction, notation and common powers argument in Munkres 63.4. A punctured plane retracts onto a circle but is not homeomorphic to it. The main talk omits the motivation examples; their geometry helpers remain in the source. Theorem 63.1 diagrams adapt the base diagrams of Figures 63.1 and 63.2; the boundary layout follows Figure 63.4. The hypothetical third component configuration is labeled as an assumption. Winding uses additional results after §63. Four applications cover complex analysis, graphics, planar motion planning and image segmentation; the analytic and algorithmic conclusions need their additional hypotheses.
 
 The geometry tests check the displayed polygons, contraction, projection, retraction, winding and boundary crossing. A live rehearsal is needed to fit narration around the manually advanced checkpoints.
