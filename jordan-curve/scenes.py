@@ -61,9 +61,10 @@ CITATIONS = {
     'JordanStatement': 'Definition: Munkres, §61, p. 379     Theorem 63.4, p. 390',
     'CircleLoops': 'π₁(S¹) ≅ ℤ: covered in class     Helix and lifting: Munkres, §§53–54',
     'SphereLoops': 'Definition: Munkres, §52     Sphere theorem: Theorem 59.3, p. 369',
-    'JordanSeparation': 'Munkres, Theorem 61.3, pp. 379–380; Lemma 61.2; Theorem 59.1',
+    'JordanSeparation': 'Munkres, Theorem 61.3, p. 379',
+    'LoopTheorem': 'Munkres, Theorem 63.1(a),(c), p. 385',
     'StereographicProjection': 'Munkres, Theorem 59.3, Step 1, p. 369',
-    'DeformationRetract': 'Punctured plane example: covered in class     Munkres, Theorem 58.2',
+    'DeformationRetract': 'Example and deformation retract theorem (covered in class)     Munkres, Theorem 58.2',
     'ArcNonseparation': 'Munkres, Theorem 63.2, p. 389',
     'TwoArcs': 'Munkres, Theorem 63.4, Step 1, p. 391',
     'NoThirdComponent': 'Munkres, Theorem 63.1(a),(c), p. 385; Theorem 63.4, p. 391',
@@ -227,22 +228,8 @@ class KochMotivation(TalkScene):
         self.play(FadeOut(c),FadeOut(conclusion),run_time=.8)
         self.cite('At least two: Theorem 61.3, p. 379     Full result: Theorem 63.4, p. 390')
         self.cue('Proof structure',hold=1)
-        self.statement('Sketch why C separates S².\nThis gives at least two components.\n\nThen rule out a third component.\nFinally prove the common boundary.',pos=ORIGIN,width=11,size=32,hold=3)
+        self.statement('Step 1: exactly two components.\nUse separation, then exclude a third.\n\nStep 2: the common boundary.',pos=ORIGIN,width=11,size=32,hold=3)
         self.still('07_proof_route')
-        self.clear_statement()
-        self.cue('Set up the spaces whose properties we need.',hold=.6)
-        center=LEFT*3.3;scale=.8;t0,t1=.3,3.45
-        c1=path(curve_points(t0,t1)*scale+center,BLUE,5)
-        c2=path(curve_points(t1,t0+TAU)*scale+center,GOLD,5)
-        labels=VGroup(chart_tag(),label('C₁',center+[-.7,1.8,0],size=27,color=BLUE),label('C₂',center+[.8,-1.9,0],size=27,color=GOLD))
-        for t,name in [(t0,'p'),(t1,'q')]:
-            v=curve_point(t)*scale+center
-            labels.add(Dot(v,color=WHITE,radius=.055),label(name,v+[.2,.24,0],size=24))
-        self.play(Create(c1),Create(c2),FadeIn(labels),run_time=1.0)
-        self.statement('Split C at p and q into arcs.\nEach arc is homeomorphic to [0,1].\n\nU = S² − C₁;  V = S² − C₂\nU ∩ V = S² − C\nX = U ∪ V = S² − {p,q}',size=27,hold=3)
-        self.still('07a_tools_preview')
-        self.statement('Goal: count components of U ∩ V.\n\nWe need paths in U and V,\nand the fundamental group of X.\n\nFirst recall π₁(S¹) ≅ ℤ.',size=28,hold=2)
-        self.still('07b_proof_questions')
 
 
 class JordanStatement(TalkScene):
@@ -346,7 +333,7 @@ class CircleLoops(TalkScene, ThreeDScene):
         self.cue('Path multiplication corresponds to addition in ℤ.',hold=.5)
         formula=fixed('f ∗ g  ↦  n(f) + n(g)',[3.1,-2,0],30)
         self.wait(2.6);self.still('09a_path_multiplication')
-        self.cue('We will transfer this calculation to π₁(X).',hold=1.5)
+        self.cue('Next: the sphere with two points removed',hold=1.5)
         self.still('09b_circle_use')
 
 
@@ -416,7 +403,7 @@ class StereographicProjection(TalkScene, ThreeDScene):
         self.statement('q = (0, 0, −1);  f(q) = 0\n\nS² − {p, q} is homeomorphic\nto ℝ² − {0}.',pos=[3.5,.5,0],size=29,hold=1.5)
         self.cue('Deleting q also deletes its image, 0.',hold=.6)
         self.still('14_two_punctures')
-        self.statement('For any distinct p and q:\nrotate p, project, translate f(q).\nX is homeomorphic to ℝ² − {0}.\n\nThus π₁(X) ≅ π₁(ℝ² − {0}).\nHomeomorphism result: class',pos=[3.5,.5,0],size=27,hold=3.25)
+        self.statement('For any distinct p and q:\nrotate p, project, translate f(q).\nS² − p − q is homeomorphic to ℝ² − {0}.\n\nTheir fundamental groups are isomorphic.\nHomeomorphism result: class',pos=[3.5,.5,0],size=27,hold=3.25)
         self.still('14a_arbitrary_punctures')
 
 
@@ -442,44 +429,34 @@ class DeformationRetract(TalkScene):
         self.clear_statement();self.play(FadeOut(dots),FadeOut(unit),FadeOut(hole),run_time=.8)
         self.cite('Homeomorphisms and π₁(S¹): covered in class     Munkres, Cor. 52.5; Thms. 58.2, 54.5')
         self.cue('The group needed in the proof',hold=1)
-        lines=VGroup(label('π₁(S² − {p, q}, a)',[0,1.6,0],size=35),label('≅ π₁(ℝ² − {0}, f(a))',[0,.55,0],size=35),label('≅ π₁(S¹, r(f(a))) ≅ ℤ',[0,-.55,0],size=35,color=YELLOW))
+        lines=VGroup(label('π₁(S² − p − q, a)',[0,1.6,0],size=35),label('≅ π₁(ℝ² − {0}, f(a))',[0,.55,0],size=35),label('≅ π₁(S¹, r(f(a))) ≅ ℤ',[0,-.55,0],size=35,color=YELLOW))
         self.play(FadeIn(lines[0]),run_time=1);self.wait(.5)
         self.play(FadeIn(lines[1]),run_time=1);self.wait(.5)
         self.play(FadeIn(lines[2]),run_time=1);self.wait(1)
-        purpose=label('π₁(U ∪ V, a) ≅ ℤ. First use this to prove separation.',[0,-2.1,0],size=31)
+        purpose=label('π₁(S² − p − q, a) is infinite cyclic.',[0,-2.1,0],size=31)
         self.play(FadeIn(purpose),run_time=1);self.wait(2);self.still('16_group_chain')
 
 
 class JordanSeparation(TalkScene):
     def construct(self):
-        self.cue('Jordan separation: at least two components',hold=.4)
+        self.cue('Prerequisite: Jordan separation',hold=1)
         center=LEFT*3.3
-        angle=25*DEGREES
-        view=np.array([[1,0,0],[0,np.cos(angle),0],[0,np.sin(angle),0]])
-        project=lambda pts:np.asarray(pts) @ view
-        lift=lambda pts:center+2*project(inverse_stereographic(np.asarray(pts)))
-        sphere=sphere_mesh(center,2,project=project)
-        arc=lambda a,b:lift(np.array([[np.cos(t),np.sin(t),0] for t in np.linspace(a,b,121)]))
-        c1=path(arc(0,PI),BLUE,5);c2=path(arc(PI,TAU),GOLD,5)
-        p,q=lift([[1,0,0],[-1,0,0]])
-        names=VGroup(label('p',p+[.2,.25,0],size=25),label('q',q+[-.2,.25,0],size=25),label('C₁',[-3.3,1.4,0],size=26,color=BLUE),label('C₂',[-3.3,-2.2,0],size=26,color=GOLD))
-        holes=VGroup(omitted(p),omitted(q))
-        self.play(FadeIn(sphere),Create(c1),Create(c2),FadeIn(names),FadeIn(holes),run_time=2)
-        self.statement('Assume Y = S² − C is connected.\nY is open in S², so it is\nlocally path connected.\nThus Y is path connected.\n\nU = S² − C₁;  V = S² − C₂\nX = U ∪ V = S² − {p,q}',size=26,hold=4)
-        self.still('16a_separation_assumption')
-        self.statement('A loop in U avoids C₁.\nC₁ joins p to q without\nmeeting the loop.\n\nLemma 61.2: the loop is\nnullhomotopic in X.\nThe same holds for loops in V.',size=28,hold=3)
-        t=np.linspace(0,TAU,121)
-        points=np.column_stack([.32*np.cos(t),.32*np.sin(t),np.zeros(len(t))])
-        base=points[0].copy();amount=ValueTracker(0)
-        loop=always_redraw(lambda:path(lift(base+(1-amount.get_value())*(points-base)),YELLOW,4))
-        sample=label('One sample loop; Lemma 61.2 gives the general result',[-3.3,-2.85,0],size=20,width=5.6,color=GREY)
-        self.play(FadeIn(loop),FadeIn(sample),run_time=.8)
-        self.play(amount.animate.set_value(1),run_time=3)
-        self.wait(3);self.still('16b_separation_loop')
-        self.clear_statement()
-        self.play(FadeOut(VGroup(sphere,c1,c2,names,holes,loop,sample)),run_time=.8)
-        self.statement('Theorem 59.1: if U ∩ V is path connected,\nloop classes from U and V generate π₁(X).\n\nHere all those classes are trivial.\nTherefore π₁(X) = {e}.\n\nBut π₁(X) ≅ ℤ. Contradiction.\nHence S² − C has at least two components.',pos=ORIGIN,width=11.5,size=30,hold=6)
-        self.still('16c_separation_contradiction')
+        sphere=sphere_mesh(center,1.9)
+        curve=path(center+1.9*project3(inverse_stereographic(curve_points()/2.2)),BLUE,5)
+        self.play(FadeIn(sphere),Create(curve),run_time=2)
+        self.statement('Theorem 61.3\n\nIf C is a simple closed curve in S²,\nthen S² − C is disconnected.\n\nThis gives at least two components.',size=28,hold=6)
+        self.still('16_separation_theorem')
+
+
+class LoopTheorem(TalkScene):
+    def construct(self):
+        self.cue('Prerequisite: Theorem 63.1(a),(c)',hold=1)
+        self.statement('X = U ∪ V, with U and V open\nU ∩ V = A ∪ B\nA and B disjoint, nonempty, open\n\nα: a → b in U;  β: b → a in V\na ∈ A;  b ∈ B;  f = α ∗ β',pos=ORIGIN,width=11.5,size=31,hold=6)
+        self.still('20d_overlap_hypotheses')
+        self.statement('(a) [f] generates an infinite cyclic\nsubgroup of π₁(X, a).\n\nIn particular, [f] ≠ e.',pos=ORIGIN,width=11.5,size=33,hold=5)
+        self.still('20b_overlap_a')
+        self.statement("γ: a → a' in U;  δ: a' → a in V\na' ∈ A;  g = γ ∗ δ\n\n(c) ⟨[f]⟩ ∩ ⟨[g]⟩ = {e}",pos=ORIGIN,width=11.5,size=32,hold=6)
+        self.still('20c_overlap_c')
 
 
 class ArcNonseparation(TalkScene):
@@ -504,13 +481,11 @@ class ArcNonseparation(TalkScene):
         self.statement('S² − D is connected.\n\nD is compact, hence closed.\nIts complement is open in S².\n\nOpen subsets of S² are\nlocally path connected.\nConnected ⇒ path connected.',size=27,hold=3)
         self.trace([left,left+RIGHT*2.5],YELLOW,2.5)
         self.wait(1.95);self.still('17_arc_nonseparation')
-        self.statement('Apply this to C₁ and C₂:\nU and V are open and path connected.\n\nFact 1: π₁(U ∪ V) ≅ ℤ.\nFact 2: paths exist in U and V.\n\nNow examine their intersection.',size=27,hold=3.9)
-        self.still('17b_combined_tools')
 
 
 class TwoArcs(TalkScene):
     def construct(self):
-        self.cue('Choose distinct p, q ∈ C.',hold=1)
+        self.cue('Step 1: S² − C has precisely two components',hold=1)
         center=LEFT*3.1;scale=.9
         sphere=sphere_mesh(center,2)
         t0,t1=.3,3.45
@@ -529,29 +504,26 @@ class TwoArcs(TalkScene):
             self.play(FadeIn(omitted(v)),FadeIn(label(name,v+offset,size=26)),run_time=.7)
         self.clear_statement()
         self.cite('Munkres: arc complements 63.2; separation 61.3; proof setup 63.4')
-        self.cue('Accumulate the facts for the proof.',hold=.8)
-        fact1=label('U = S² − C₁;  V = S² − C₂\nBoth are open and path connected.',[3.4,1.8,0],size=28,width=5.7)
+        self.cue('Set X = S² − p − q',hold=.8)
+        fact1=label('U = S² − C₁;  V = S² − C₂\nU and V are open in X.',[3.4,1.8,0],size=28,width=5.7)
         self.play(FadeIn(fact1),run_time=1);self.wait(2.4)
         fact2=label('U ∩ V = S² − C\nAt least two components (61.3).',[3.4,.2,0],size=28,width=5.7)
         self.play(FadeIn(fact2),run_time=1);self.wait(2.4)
         self.still('18_intersection')
-        fact3=label('X = U ∪ V = S² − {p,q}\nπ₁(X, a) ≅ ℤ',[3.4,-1.4,0],size=29,color=YELLOW,width=5.7)
+        fact3=label('X = U ∪ V\n= S² − p − q',[3.4,-1.4,0],size=29,color=YELLOW,width=5.7)
         self.play(FadeIn(fact3),run_time=1);self.wait(3.0)
         self.still('19_union')
-        self.cue('Can U ∩ V have a third component? Apply Theorem 63.1.',hold=1.8)
+        self.cue('Suppose U ∩ V has more than two components',hold=1.8)
         self.still('19a_combined_facts')
 
 
 class NoThirdComponent(TalkScene):
     def construct(self):
-        self.cue('Proving there are exactly two components',hold=1)
-        self.cite('At least two: Munkres 61.3     Open components: §25     Closedness: class compactness result')
-        lower=label('Theorem 61.3 already gives at least two.\n\nC is compact, hence closed, so Y = S² − C is open.\nEach point has a connected open neighborhood in Y.\nThis lies in its component, so that component is open in S².',[0,.2,0],size=30,width=12)
-        self.play(FadeIn(lower),run_time=1);self.wait(8)
-        self.still('20e_open_components')
-        self.play(FadeOut(lower),run_time=1)
-        self.cite(CITATIONS['NoThirdComponent'])
-        self.cue('Theorem 63.1: loops through a disconnected intersection',hold=1)
+        self.cue('Step 1: suppose there are more than two components',hold=1)
+        self.cite('Munkres, Theorem 63.4, Step 1, p. 391; §25 for local connectedness')
+        self.statement("A₁ and A₂: two components of U ∩ V\nB: the union of all the others\n\nS² − C is locally connected,\nso A₁, A₂ and B are open.\n\na ∈ A₁;  a' ∈ A₂;  b ∈ B",pos=ORIGIN,width=11.5,size=30,hold=6)
+        self.still('20_three_components')
+        self.clear_statement()
         center=LEFT*3.4
         # Keep the original 30 degree elevation; orbit sideways toward the lower loop.
         azimuth=-75*DEGREES
@@ -563,9 +535,6 @@ class NoThirdComponent(TalkScene):
         self.play(FadeIn(sphere),run_time=2)
         schematic=label('Hypothetical path arrangement on S²',[-3.4,-3.1,0],size=22,width=5.3,color=GREY)
         self.play(FadeIn(schematic),run_time=1)
-        self.statement("X = U ∪ V;  U, V open\nU ∩ V = A ∪ B\nA, B disjoint, nonempty, open\n\na, a' ∈ A;  b ∈ B",size=28,hold=7)
-        self.still('20d_overlap_hypotheses')
-        # Membership is an assumption; no curve with three actual regions is drawn.
         lift=lambda pts:center+2.15*project(inverse_stereographic(np.array(pts)))
         a,ap,b=lift([[-1,0,0],[0,0,0],[1,0,0]])
         dots=VGroup(*[Dot(v,color=WHITE,radius=.065) for v in [a,ap,b]])
@@ -576,42 +545,34 @@ class NoThirdComponent(TalkScene):
             return lift(np.column_stack([x0+(x1-x0)*t,height*np.sin(PI*t),np.zeros(len(t))]))
         alpha=route(-1,1,.95);beta=route(1,-1,-.95)
         gamma=route(-1,0,.5);delta=route(0,-1,-.5)
-        self.statement('α: a → b in U\nβ: b → a in V\nf = α ∗ β\n\n(a) [f] has infinite order.',size=29,hold=4)
-        fa=self.trace(alpha,BLUE,5);fb=self.trace(beta,GOLD,5)
-        leg=label('Blue: in U     Gold: in V',[-3.4,2.45,0],size=23,width=5.3)
-        self.play(FadeIn(leg),run_time=1);self.wait(4);self.still('20b_overlap_a')
-        self.statement("γ: a → a' in U\nδ: a' → a in V\ng = γ ∗ δ\n\n(c) ⟨[f]⟩ ∩ ⟨[g]⟩ = {e}",size=29,hold=4)
-        self.play(fa.animate.set_stroke(opacity=.3),fb.animate.set_stroke(opacity=.3),run_time=1)
-        ga=self.trace(gamma,BLUE,4);gb=self.trace(delta,GOLD,4)
-        self.wait(5);self.still('20c_overlap_c')
-        self.cue('Apply the theorem assuming at least three components.',hold=2)
+
         component_labels=VGroup(label('A₁',a+[-.15,-.5,0],size=26,color=TEAL),label('A₂',ap+[.72,-.55,0],size=26,color=TEAL),label('B',b+[.05,-.5,0],size=26,color=YELLOW))
         self.play(FadeIn(component_labels),run_time=1)
-        self.statement('A₁ and A₂: two components\nB: union of all the others\n\nS² − C is open and locally\npath connected, so its\ncomponents are open.\nU, V supply the required paths.',size=27,hold=8)
-        self.still('20_three_components')
-        self.statement('Use the separation\n(A₁ ∪ A₂) ∪ B.\n\n63.1(a): [f] has infinite order.\n63.1(c): ⟨[f]⟩ ∩ ⟨[g]⟩ = {e}',size=28,hold=8)
+        self.cite('Paths: Theorem 63.2     Munkres, Theorem 63.4, Step 1, p. 391')
+        self.statement('C₁ and C₂ do not separate S².\n\nα: a → b in U\nβ: b → a in V\nf = α ∗ β',size=29,hold=3)
+        fa=self.trace(alpha,BLUE,4);fb=self.trace(beta,GOLD,4)
+        leg=label('Blue: in U     Gold: in V',[-3.4,2.45,0],size=23,width=5.3)
+        self.play(FadeIn(leg),run_time=1);self.wait(3);self.still('20_paths_f')
+        self.statement("γ: a → a' in U\nδ: a' → a in V\ng = γ ∗ δ",size=30,hold=3)
+        self.play(fa.animate.set_stroke(opacity=.3),fb.animate.set_stroke(opacity=.3),run_time=1)
+        ga=self.trace(gamma,BLUE,4);gb=self.trace(delta,GOLD,4)
+        self.wait(3);self.still('20_paths_g')
+        self.cite('Munkres, Theorem 63.1(a),(c), p. 385; Theorem 63.4, Step 1, p. 391')
+        self.statement('U ∩ V = (A₁ ∪ A₂) ∪ B\n\nTheorem 63.1(a):\n[f] ≠ e in π₁(X, a)',size=30,hold=5)
         self.play(fa.animate.set_stroke(opacity=1),fb.animate.set_stroke(opacity=1),ga.animate.set_stroke(opacity=.35),gb.animate.set_stroke(opacity=.35),run_time=1.5)
-        self.still('21_trivial_intersection')
-        self.statement('Now use the separation\nA₁ ∪ (A₂ ∪ B).\n\n63.1(a), applied to g:\n[g] also has infinite order.',size=29,hold=7)
+        self.wait(3);self.still('21_nontrivial_f')
+        self.statement('U ∩ V = A₁ ∪ (A₂ ∪ B)\n\nTheorem 63.1(a), applied to g:\n[g] ≠ e in π₁(X, a)',size=29,hold=5)
         self.play(ga.animate.set_stroke(opacity=1),gb.animate.set_stroke(opacity=1),fa.animate.set_stroke(opacity=.3),fb.animate.set_stroke(opacity=.3),run_time=1.5)
-        self.wait(3);self.still('20a_infinite_order')
+        self.wait(3);self.still('21_nontrivial_g')
         self.clear_statement()
         self.play(*[FadeOut(m) for m in [sphere,schematic,dots,names,fa,fb,ga,gb,leg,component_labels]],run_time=1.5)
-        self.cue('Combine this with Fact 1: π₁(X, a) ≅ ℤ.',hold=2)
-        rule=label('[f] ↦ r ≠ 0       [g] ↦ s ≠ 0\n\nrs ≠ 0 belongs to both rℤ and sℤ.',[0,1.5,0],size=34)
-        self.play(FadeIn(rule),run_time=1);self.wait(6)
-        axis=Line([-5.4,-.4,0],[5.4,-.4,0],color=GREY)
-        ticks=VGroup(*[label(str(i),[(i-6)*.8,-.75,0],size=22) for i in range(13)])
-        evens=VGroup(*[Dot([(i-6)*.8,0,0],color=YELLOW) for i in range(0,13,2)])
-        threes=VGroup(*[Dot([(i-6)*.8,-1.35,0],color=TEAL) for i in range(0,13,3)])
-        self.play(Create(axis),FadeIn(ticks),run_time=1)
-        self.play(FadeIn(evens),FadeIn(label('2ℤ',[-5.9,0,0],size=28,color=YELLOW)),run_time=1)
-        self.play(FadeIn(threes),FadeIn(label('3ℤ',[-5.9,-1.35,0],size=28,color=TEAL)),run_time=1)
-        self.play(Create(Rectangle(width=.55,height=1.9,color=WHITE).move_to([0,-.65,0])),run_time=1)
-        self.wait(5);self.still('22_integer_contradiction')
-        self.cue('Contradiction: the intersection cannot be {e}.',hold=5)
-        conclusion=label('At least two components; no third component.\nTherefore exactly two.',[0,-2.65,0],size=30,color=YELLOW)
-        self.play(FadeIn(conclusion),run_time=1);self.wait(5)
+        self.cue('π₁(X, a) is infinite cyclic',hold=1)
+        self.statement('[f] ≠ e and [g] ≠ e\n\nThere exist m, k ∈ ℤ − {0} with\n[f]<sup>m</sup> = [g]<sup>k</sup> ≠ e.',pos=ORIGIN,width=11.5,size=35,hold=6)
+        self.still('22_common_powers')
+        self.statement('But 63.1(c), using (A₁ ∪ A₂) and B, gives\n\n⟨[f]⟩ ∩ ⟨[g]⟩ = {e}.\n\nThe common nonidentity power contradicts this.',pos=ORIGIN,width=11.5,size=31,hold=6)
+        self.still('22_integer_contradiction')
+        self.cue('Step 1 is complete',hold=1)
+        self.statement('At least two components by 61.3.\nMore than two leads to a contradiction.\n\nS² − C has precisely two components W₁ and W₂.',pos=ORIGIN,width=11.5,size=31,hold=5)
         self.still('22a_exactly_two')
 
 

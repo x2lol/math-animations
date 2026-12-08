@@ -1,6 +1,6 @@
 # Jordan Curve Theorem
 
-Animated illustrations for a MATH409 presentation by Bilol Abdilxayev, following Munkres §63. The fourteen chapters introduce the statement, develop its tools, sketch Jordan separation, rule out a third complementary component and establish the common boundary.
+Animated illustrations for a MATH409 presentation by Bilol Abdilxayev, following Munkres §63. The fifteen chapters introduce the statement, develop its tools, state the prerequisite results, rule out a third complementary component and establish the common boundary.
 
 The animations use a dark background and CMU Serif. Citations appear within the rendered scenes. See [REFERENCES.md](REFERENCES.md).
 
@@ -28,7 +28,7 @@ Render one chapter:
 Render the full sequence and export the PDF and review player:
 
 ```sh
-../.venv/bin/python -m manim --progress_bar none scenes.py Opening JordanStatement KochMotivation CircleLoops SphereLoops StereographicProjection DeformationRetract JordanSeparation ArcNonseparation TwoArcs NoThirdComponent CommonBoundary WindingApplication Closing
+../.venv/bin/python -m manim --progress_bar none scenes.py Opening JordanStatement KochMotivation CircleLoops SphereLoops StereographicProjection DeformationRetract JordanSeparation LoopTheorem ArcNonseparation TwoArcs NoThirdComponent CommonBoundary WindingApplication Closing
 ../.venv/bin/python export.py
 ```
 
@@ -40,7 +40,7 @@ The output is 1920 × 1080 at 30 fps. Movies are written to `media/videos/scenes
 ../.venv/bin/python powerpoint/checkpoints.py
 ```
 
-This produces 56 clips and `artifacts/checkpoints.json`. At proof checkpoints, a plain list explains the connection after the main movement stops. After at least 2.5 seconds of fully visible list time, a white dot near the upper right corner signals readiness to advance. The list remains visible. Introductory checkpoints without a list end with the same dot. Recollection is compressed to leave time for the proof. Playback duration is recorded in the generated manifest; a live talk also needs time to finish narration and change checkpoints.
+This produces 53 clips and `artifacts/checkpoints.json`. At proof checkpoints, a plain list explains the connection after the main movement stops. After at least 2.5 seconds of fully visible list time, a white dot near the upper right corner signals readiness to advance. The list remains visible. Introductory checkpoints without a list end with the same dot. Recollection is compressed to leave time for the proof. Playback duration is recorded in the generated manifest; a live talk also needs time to finish narration and change checkpoints.
 
 The compositor currently uses the macOS font `/System/Library/Fonts/Supplemental/STIXTwoMath.otf` for mathematical symbols absent from CMU Serif. On other platforms, change `MATH_FONT` in `powerpoint/completion.py` to an installed serif math font. The Manim chapters themselves do not depend on this path.
 
@@ -54,10 +54,10 @@ Set `RUNTIME_NODE_MODULES` to the runtime's Node modules directory, `PRESENTATIO
 node powerpoint/build.mjs --checkpoints
 ```
 
-The resulting `artifacts/Jordan-Curve-Checkpoints.pptx` embeds the clips, starts them automatically, and holds their ending frames until manual advancement. Media controls are hidden and native speaker notes are empty. The animation source remains editable in Python. Omitting `--checkpoints` builds the fourteen chapter version.
+The resulting `artifacts/Jordan-Curve-Checkpoints.pptx` embeds the clips, starts them automatically, and holds their ending frames until manual advancement. Media controls are hidden and native speaker notes are empty. The animation source remains editable in Python. Omitting `--checkpoints` builds the fifteen chapter version.
 
 ## Mathematical scope
 
-These are illustrations supported by the stated results, not computational proofs of the general theorems. The sphere contraction shows one loop. The separation sketch uses Lemma 61.2 and Theorem 59.1; arc nonseparation and Theorem 63.1 are stated inputs rather than proved here. A punctured plane retracts onto a circle but is not homeomorphic to it. Finite Koch and Osgood approximations illustrate limiting curves. The hypothetical third component configuration is labeled as an assumption. Winding uses additional results after §63.
+These are illustrations supported by the stated results, not computational proofs of the general theorems. The sphere contraction shows one loop. Jordan separation (61.3), arc nonseparation (63.2) and the relevant parts of Theorem 63.1 are stated inputs. Step 1 follows the construction, notation and common powers argument in Munkres 63.4. A punctured plane retracts onto a circle but is not homeomorphic to it. Finite Koch and Osgood approximations illustrate limiting curves. The hypothetical third component configuration is labeled as an assumption. Winding uses additional results after §63.
 
 The geometry tests check the displayed polygons, contraction, projection, retraction, winding and boundary crossing. A live rehearsal is needed to fit narration around the manually advanced checkpoints.

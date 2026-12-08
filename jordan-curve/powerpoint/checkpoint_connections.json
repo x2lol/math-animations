@@ -10,23 +10,15 @@
   "04b_osgood_distinction": [],
   "05_challenge": [],
   "07_proof_route": [
-    "Rule out one component.",
-    "Rule out three or more.",
-    "Prove the common boundary."
+    "Step 1: precisely two components.",
+    "Step 2: their common boundary."
   ],
-  "07a_tools_preview": [
-    "U ∩ V = S² − C",
-    "U ∪ V = S² − {p,q}",
-    "Study the intersection through loops in the union."
-  ],
-  "07b_proof_questions": [],
   "08_circle_integer": [],
   "09_lift_integer": [],
   "09a_path_multiplication": [],
   "09b_circle_use": [
-    "Known: π₁(S¹) ≅ ℤ.",
-    "Needed: π₁(S² − {p,q}).",
-    "Projection and retraction will connect them."
+    "π₁(S¹) ≅ ℤ",
+    "Next: the sphere minus two points."
   ],
   "12_simply_connected": [],
   "13_stereographic": [],
@@ -40,57 +32,58 @@
   "15_retraction_in_motion": [],
   "15a_retract_theorem": [],
   "16_group_chain": [
-    "π₁(X) ≅ ℤ",
-    "This is the obstruction used twice:",
-    "against one component and against three."
+    "The group of S² − p − q is infinite cyclic.",
+    "Use this in Step 1."
+  ],
+  "16_separation_theorem": [
+    "61.3 gives at least two components.",
+    "Its proof is a prerequisite."
+  ],
+  "20d_overlap_hypotheses": [
+    "Theorem 63.1 uses a general X = U ∪ V.",
+    "Step 1 will specify X."
+  ],
+  "20b_overlap_a": [
+    "A loop crossing from A to B and back represents a nontrivial class."
+  ],
+  "20c_overlap_c": [
+    "If both endpoints lie in A, the two cyclic subgroups share only e."
   ],
   "17a_arc_definition": [],
-  "17_arc_nonseparation": [],
-  "17b_combined_tools": [
-    "At least two is proved.",
-    "Arc complements provide paths.",
-    "Use them to rule out a third."
+  "17_arc_nonseparation": [
+    "63.2 supplies paths in each arc complement."
   ],
   "18_intersection": [],
   "19_union": [],
   "19a_combined_facts": [
-    "Paths in U and V are available.",
-    "The union has group ℤ.",
-    "Can their intersection have a third component?"
-  ],
-  "20e_open_components": [
-    "Components of S² − C are open here.",
-    "We may group them into the open sets required by 63.1."
-  ],
-  "20d_overlap_hypotheses": [
-    "A disconnected intersection forces special loop classes in X."
-  ],
-  "20b_overlap_a": [
-    "Cross between the two parts and return.",
-    "The resulting loop has infinite order."
-  ],
-  "20c_overlap_c": [
-    "The second loop uses points in A.",
-    "Its powers share only e with powers of f."
+    "At least two by 61.3.",
+    "Assume more than two and apply 63.1."
   ],
   "20_three_components": [
-    "Assume at least three components.",
-    "Choose A₁, A₂ and the remaining union B.",
-    "The available paths construct f and g."
+    "A₁, A₂ and B are open.",
+    "Choose a, a' and b as in Munkres."
   ],
-  "21_trivial_intersection": [
-    "Use (A₁ ∪ A₂) and B.",
-    "[f] has infinite order.",
-    "⟨[f]⟩ ∩ ⟨[g]⟩ = {e}"
+  "20_paths_f": [
+    "63.2 supplies α in U and β in V.",
+    "f = α ∗ β"
   ],
-  "20a_infinite_order": [
-    "Regroup as A₁ and (A₂ ∪ B).",
-    "63.1(a) now applies to g.",
-    "Both cyclic subgroups are nontrivial."
+  "20_paths_g": [
+    "63.2 supplies γ in U and δ in V.",
+    "g = γ ∗ δ"
+  ],
+  "21_nontrivial_f": [
+    "Use A₁ ∪ A₂ and B.",
+    "63.1(a) gives [f] ≠ e."
+  ],
+  "21_nontrivial_g": [
+    "Use A₁ and A₂ ∪ B.",
+    "63.1(a) gives [g] ≠ e."
+  ],
+  "22_common_powers": [
+    "In an infinite cyclic group, nontrivial elements have a common nonidentity power."
   ],
   "22_integer_contradiction": [
-    "In ℤ, two nonzero cyclic subgroups share a nonzero multiple.",
-    "This contradicts their trivial intersection."
+    "63.1(c) forbids that common nonidentity power."
   ],
   "22a_exactly_two": [
     "At least two and no third:",
@@ -131,18 +124,5 @@
     "For polygons, winding gives an inside test."
   ],
   "29a_motion_planning": [],
-  "30_closing": [],
-  "16a_separation_assumption": [
-    "Assume one component.",
-    "The intersection U ∩ V would be path connected."
-  ],
-  "16b_separation_loop": [
-    "Loops from U and V become trivial in X.",
-    "The connecting arc lets us apply 61.2."
-  ],
-  "16c_separation_contradiction": [
-    "59.1 would make π₁(X) trivial.",
-    "But π₁(X) ≅ ℤ.",
-    "At least two components."
-  ]
+  "30_closing": []
 }

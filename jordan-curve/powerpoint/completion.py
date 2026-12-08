@@ -22,10 +22,10 @@ SHORT_FINAL_HOLDS = {
     '13a_projection_inverse': 0,
     '14_two_punctures': 2, '15_retraction_in_motion': 0,
     '21_trivial_intersection': 0,
-    '07_proof_route': 3, '07a_tools_preview': 3,
+    '07_proof_route': 3,
     '14a_arbitrary_punctures': 3.25, '16_group_chain': 2,
     '19_union': 3, '19a_combined_facts': 1.8,
-    '17b_combined_tools': 3.9,
+    '17_arc_nonseparation': 1.95,
     '27_winding_inside': 2, '28_winding_outside': 2, '29a_motion_planning': 0,
 }
 
