@@ -45,11 +45,13 @@
     "Choose a, a' and b as in Munkres."
   ],
   "20_paths_f": [
-    "63.2 supplies α in U and β in V.",
+    "α goes from a to b in U.",
+    "β returns from b to a in V.",
     "f = α ∗ β"
   ],
   "20_paths_g": [
-    "63.2 supplies γ in U and δ in V.",
+    "γ goes from a to a' in U.",
+    "δ returns from a' to a in V.",
     "g = γ ∗ δ"
   ],
   "21_nontrivial_f": [
@@ -63,8 +65,9 @@
     "63.1(a): [g] ≠ e."
   ],
   "22_common_powers": [
-    "Infinite cyclic means all classes are powers of one generator.",
-    "The two nontrivial classes must share a nonidentity power."
+    "π₁(X, a) is infinite cyclic.",
+    "[f]ᵐ = [g]ᵏ for some m, k ≠ 0.",
+    "The common element is nontrivial."
   ],
   "22_integer_contradiction": [
     "63.1(c) forbids that common nonidentity power."
