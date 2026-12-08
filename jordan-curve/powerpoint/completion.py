@@ -23,9 +23,9 @@ SHORT_FINAL_HOLDS = {
     '14_two_punctures': 2, '15_retraction_in_motion': 0,
     '21_trivial_intersection': 0,
     '07_proof_route': 3,
-    '14a_arbitrary_punctures': 3.25, '16_group_chain': 2,
+    '14a_arbitrary_punctures': 3.25, '16_group_chain': 3,
     '19_union': 3, '19a_combined_facts': 1.8,
-    '17_arc_nonseparation': 1.95,
+    '17_arc_nonseparation': 3,
     '27_winding_inside': 2, '28_winding_outside': 2, '29a_motion_planning': 0,
 }
 

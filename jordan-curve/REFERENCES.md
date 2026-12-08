@@ -9,6 +9,9 @@
 * W3C, [SVG 2, §13.4.2](https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty), for winding and polygon filling.
 * Steven M. LaValle, [Planning Algorithms, §6.2](https://lavalle.pl/planning/node260.html), 2006, for motion planning.
 
+* NIST, [DLMF §1.9(iii)](https://dlmf.nist.gov/1.9#iii), for Cauchy integral and residue formulas.
+* Tony F. Chan, B. Yezrielev Sandberg and Luminita A. Vese, [Active Contours without Edges for Vector-Valued Images](https://www.math.ucla.edu/~lvese/PAPERS/JVCIR2000.pdf), 2000, §1, for region based image segmentation.
+
 ## Animation and software
 
 Animation implementation by Bilol Abdilxayev. The visual approach takes inspiration from Grant Sanderson's 3Blue1Brown explanations. The scene implementation is original.

@@ -6,25 +6,22 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.utils import ImageReader
 
 ROOT = Path(__file__).resolve().parent
-CHAPTERS = [
-    ('Opening','Opening and history',15,'A',['01_title','02_history']),
-    ('JordanStatement','The Jordan Curve Theorem',55,'A',['03_simple_closed_curve','06a_formal_theorem','06_jordan_statement']),
-    ('KochMotivation','The difficulty and proof route',65,'A',['03a_jagged','04_koch','04a_osgood','04b_osgood_distinction','05_challenge','07_proof_route']),
-    ('CircleLoops','Circle loops and integers',40,'A',['08_circle_integer','09_lift_integer','09a_path_multiplication','09b_circle_use']),
-    ('SphereLoops','Simply connected spheres',10,'A',['12_simply_connected']),
-    ('StereographicProjection','Stereographic projection',45,'A',['13_stereographic','13a_projection_inverse','14_two_punctures','14a_arbitrary_punctures']),
-    ('DeformationRetract','Deformation retraction',40,'A',['15b_retraction_definition','15_retraction_in_motion','15a_retract_theorem','16_group_chain']),
-    ('JordanSeparation','Prerequisite: Jordan separation',20,'A',['16_separation_theorem']),
-    ('LoopTheorem','Prerequisite: Theorem 63.1',70,'A',['20d_overlap_hypotheses','20b_overlap_a','20c_overlap_c']),
-    ('ArcNonseparation','Prerequisite: arc nonseparation',40,'A',['17a_arc_definition','17_arc_nonseparation']),
-    ('TwoArcs','Step 1: proof setup',40,'B',['18_intersection','19_union','19a_combined_facts']),
-    ('NoThirdComponent','Step 1: precisely two components',155,'B',['20_three_components','20_paths_f','20_paths_g','21_nontrivial_f','21_nontrivial_g','22_common_powers','22_integer_contradiction','22a_exactly_two']),
-    ('CommonBoundary','Step 2: common boundary',120,'B',['22b_boundary_homework','23_short_arc','24_boundary_crossing','25_closed_boundary','26_common_boundary']),
-    ('WindingApplication','Winding and applications',78,'B',['26a_planar_regions','27_winding_inside','28_winding_outside','28a_winding_theorem','29_application','29a_motion_planning']),
-    ('Closing','References and animation credit',7,'B',['30_closing']),
-]
-assert sum(c[2] for c in CHAPTERS)==800
-assert all(sum(c[2] for c in CHAPTERS if c[3]==speaker)==400 for speaker in ['A','B'])
+CHAPTERS = [('Opening', 'Opening and history', 15, 'A', ['01_title', '02_history']),
+    ('JordanStatement', 'The Jordan Curve Theorem', 40, 'A', ['03_simple_closed_curve', '06a_formal_theorem', '06_jordan_statement']),
+    ('KochMotivation', 'Examples and proof route', 35, 'A', ['04_examples', '07_proof_route']),
+    ('ProofTools', 'The fundamental group needed in the proof', 40, 'A', ['16a_punctured_plane', '16_group_chain']),
+    ('JordanSeparation', 'At least two components', 20, 'A', ['16_separation_theorem']),
+    ('ArcNonseparation', 'Paths in arc complements', 25, 'A', ['17_arc_nonseparation']),
+    ('LoopTheorem', 'Meaning of Theorem 63.1', 105, 'A', ['20d_overlap_hypotheses', '20b_overlap_a', '20c_overlap_c']),
+    ('TwoArcs', 'Step 1: proof setup', 55, 'A', ['18_intersection', '19_union', '19a_combined_facts']),
+    ('NoThirdComponent', 'Step 1: precisely two components', 185, 'B', ['20_three_components', '20_paths_f', '20_paths_g', '21_nontrivial_f', '21_nontrivial_g', '22_common_powers', '22_integer_contradiction', '22a_exactly_two']),
+    ('CommonBoundary', 'Step 2: common boundary', 120, 'B', ['22b_boundary_homework', '23_short_arc', '24_boundary_crossing', '25_closed_boundary', '26_common_boundary']),
+    ('ComplexAnalysis', 'Application: complex analysis', 45, 'B', ['29_complex_analysis']),
+    ('GraphicsApplication', 'Application: graphics', 35, 'B', ['29_graphics']),
+    ('RoboticsApplication', 'Application: robotics', 35, 'B', ['29_robotics']),
+    ('SegmentationApplication', 'Application: image segmentation', 35, 'B', ['29_segmentation']),
+    ('Closing', 'References and animation credit', 10, 'B', ['30_closing'])]
+assert sum(c[2] for c in CHAPTERS) == 800
 
 
 def main():

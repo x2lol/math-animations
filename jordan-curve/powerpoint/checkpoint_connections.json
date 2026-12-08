@@ -4,54 +4,36 @@
   "03_simple_closed_curve": [],
   "06a_formal_theorem": [],
   "06_jordan_statement": [],
-  "03a_jagged": [],
-  "04_koch": [],
-  "04a_osgood": [],
-  "04b_osgood_distinction": [],
-  "05_challenge": [],
+  "04_examples": [],
   "07_proof_route": [
     "Step 1: precisely two components.",
     "Step 2: their common boundary."
   ],
-  "08_circle_integer": [],
-  "09_lift_integer": [],
-  "09a_path_multiplication": [],
-  "09b_circle_use": [
-    "π₁(S¹) ≅ ℤ",
-    "Next: the sphere minus two points."
-  ],
-  "12_simply_connected": [],
-  "13_stereographic": [],
-  "13a_projection_inverse": [],
-  "14_two_punctures": [],
-  "14a_arbitrary_punctures": [
-    "π₁(S² − {p,q}) ≅ π₁(ℝ² − {0})",
-    "Next reduce the punctured plane to a circle."
-  ],
-  "15b_retraction_definition": [],
-  "15_retraction_in_motion": [],
-  "15a_retract_theorem": [],
+  "16a_punctured_plane": [],
   "16_group_chain": [
-    "The group of S² − p − q is infinite cyclic.",
-    "Use this in Step 1."
+    "π₁(S² − p − q) ≅ ℤ",
+    "This restricts which loop classes can coexist in Step 1."
   ],
   "16_separation_theorem": [
-    "61.3 gives at least two components.",
-    "Its proof is a prerequisite."
+    "At least two components.",
+    "To finish Step 1, exclude more than two."
+  ],
+  "17_arc_nonseparation": [
+    "Use 63.2 twice:",
+    "Build f and g in Step 1.",
+    "Force a boundary crossing in Step 2."
   ],
   "20d_overlap_hypotheses": [
-    "Theorem 63.1 uses a general X = U ∪ V.",
-    "Step 1 will specify X."
+    "63.1 converts the separation of U ∩ V into information about loops in X."
   ],
   "20b_overlap_a": [
-    "A loop crossing from A to B and back represents a nontrivial class."
+    "Cross between A and B:",
+    "every nonzero power of [f] is nontrivial."
   ],
   "20c_overlap_c": [
-    "If both endpoints lie in A, the two cyclic subgroups share only e."
-  ],
-  "17a_arc_definition": [],
-  "17_arc_nonseparation": [
-    "63.2 supplies paths in each arc complement."
+    "Both endpoints of g lie in A.",
+    "No nonidentity power is shared with [f].",
+    "This will conflict with π₁(X) ≅ ℤ."
   ],
   "18_intersection": [],
   "19_union": [],
@@ -72,15 +54,18 @@
     "g = γ ∗ δ"
   ],
   "21_nontrivial_f": [
-    "Use A₁ ∪ A₂ and B.",
-    "63.1(a) gives [f] ≠ e."
+    "Group A₁ with A₂.",
+    "f crosses to B and back.",
+    "63.1(a): [f] ≠ e."
   ],
   "21_nontrivial_g": [
-    "Use A₁ and A₂ ∪ B.",
-    "63.1(a) gives [g] ≠ e."
+    "Regroup A₂ with B.",
+    "Now g crosses between the two groups.",
+    "63.1(a): [g] ≠ e."
   ],
   "22_common_powers": [
-    "In an infinite cyclic group, nontrivial elements have a common nonidentity power."
+    "Infinite cyclic means all classes are powers of one generator.",
+    "The two nontrivial classes must share a nonidentity power."
   ],
   "22_integer_contradiction": [
     "63.1(c) forbids that common nonidentity power."
@@ -112,17 +97,21 @@
     "bd W₁ = C = bd W₂.",
     "Together with exactly two components, this proves 63.4."
   ],
-  "26a_planar_regions": [],
-  "27_winding_inside": [],
-  "28_winding_outside": [],
-  "28a_winding_theorem": [
-    "§65 builds on separation with further arguments.",
-    "The winding number is 0 outside and ±1 inside."
+  "29_complex_analysis": [
+    "JCT gives a definite interior.",
+    "Winding and analytic theorems provide the integral formula."
   ],
-  "29_application": [
-    "Point containment uses the two regions.",
-    "For polygons, winding gives an inside test."
+  "29_graphics": [
+    "Two regions become an inside test.",
+    "For a simple polygon, fill the bounded region."
   ],
-  "29a_motion_planning": [],
+  "29_robotics": [
+    "A path between complementary components must cross C.",
+    "Planning needs an obstacle model too."
+  ],
+  "29_segmentation": [
+    "A simple closed contour defines an inside mask.",
+    "Topology does not locate the contour in the image."
+  ],
   "30_closing": []
 }

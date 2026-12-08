@@ -62,6 +62,11 @@ CITATIONS = {
     'CircleLoops': 'π₁(S¹) ≅ ℤ: covered in class     Helix and lifting: Munkres, §§53–54',
     'SphereLoops': 'Definition: Munkres, §52     Sphere theorem: Theorem 59.3, p. 369',
     'JordanSeparation': 'Munkres, Theorem 61.3, p. 379',
+    'ProofTools': 'Homeomorphisms and deformation retracts preserve π₁ (covered in class); Munkres §§58–59',
+    'ComplexAnalysis': 'Munkres §65; NIST DLMF §1.9(iii), Cauchy integral formula',
+    'GraphicsApplication': 'W3C, SVG 2, §13.4.2: fill rules',
+    'RoboticsApplication': 'LaValle, Planning Algorithms, §6.2',
+    'SegmentationApplication': 'Chan, Sandberg and Vese (2000), Active Contours without Edges, §1',
     'LoopTheorem': 'Munkres, Theorem 63.1(a),(c), p. 385',
     'StereographicProjection': 'Munkres, Theorem 59.3, Step 1, p. 369',
     'DeformationRetract': 'Example and deformation retract theorem (covered in class)     Munkres, Theorem 58.2',
@@ -161,14 +166,14 @@ def chart_tag():
 class Opening(TalkScene):
     def construct(self):
         c=path(curve_points()*1.05,BLUE,4)
-        self.play(Create(c),run_time=3)
+        self.play(Create(c),run_time=1.5)
         title=label('The Jordan Curve Theorem',UP*2.8,size=48)
         credits=Path(__file__).with_name('credits.json')
         presenters=json.loads(credits.read_text())['presenters'] if credits.exists() else 'Bilol Abdilxayev'
         names=label(presenters,DOWN*2.75,size=29)
         course=label('MATH409  ·  December 9, 2026',DOWN*3.35,size=23,color=GREY)
         self.play(FadeIn(title),FadeIn(names),FadeIn(course),run_time=1.5)
-        self.wait(1);self.still('01_title')
+        self.wait(.5);self.still('01_title')
         self.play(FadeOut(names),FadeOut(course),c.animate.scale(.65).shift(LEFT*3.8),run_time=1.5)
         hist=label('Camille Jordan → Oswald Veblen (1905)',[2, .6,0],size=31,width=6.9)
         desc=label('Separation in the plane\nProof using fundamental groups',[2,-.7,0],size=34,width=6.9)
@@ -179,56 +184,21 @@ class Opening(TalkScene):
 class KochMotivation(TalkScene):
     def construct(self):
         self.cue('Why is the theorem not as obvious as it seems?',hold=.5)
-        points=jagged_polygon()
-        c=path(points,BLUE,4,True)
-        caption=label('Sharp corners, deep indentations, no crossings',DOWN*3.1,size=30)
-        dot=Dot(points[0],radius=.07,color=YELLOW)
-        self.play(FadeIn(dot),run_time=.6)
-        self.play(Create(c),MoveAlongPath(dot,c),run_time=2.24,rate_func=linear)
-        self.play(FadeIn(caption),run_time=.5);self.wait(1.5)
-        self.still('03a_jagged')
-        self.play(FadeOut(c),FadeOut(dot),FadeOut(caption),run_time=.4)
-
-        self.cite('Koch snowflake is a Jordan curve: Vuorinen, Quasiconformal Images of Spheres, §2.25(1)')
-        c=path(koch_polygon(0),BLUE,4,True)
-        self.play(Create(c),run_time=.7)
-        counter=label('Koch snowflake: finite approximation 0',DOWN*3,size=28,color=GREY)
-        self.play(FadeIn(counter),run_time=.7)
-        for n in range(1,6):
-            target=path(koch_polygon(n),BLUE,3 if n<4 else 2,True)
-            nxt=label(f'Koch snowflake: finite approximation {n}',DOWN*3,size=28,color=GREY)
-            self.play(ReplacementTransform(c,target),ReplacementTransform(counter,nxt),run_time=1)
-            c,counter=target,nxt
-            self.wait(.25)
-        self.still('04_koch')
-        self.play(FadeOut(counter),run_time=.4)
-        # The examples themselves show that smoothness and finite length are unnecessary.
-        self.play(FadeOut(c),run_time=.4)
-
-        self.cite('Osgood (1903); illustrated construction: Nasso and Volčič, Area-filling curves, §5')
-        self.cue('An Osgood curve has positive area',hold=.6)
-        c=path(3.8*(osgood_polygon(1)-[.5,.5,0]),TEAL,3,True)
-        counter=label('Osgood curve: finite approximation 1',DOWN*3.05,size=28,color=GREY)
-        self.play(Create(c),FadeIn(counter),run_time=1.0)
+        self.cite('Koch: Vuorinen, §2.25(1)     Osgood (1903); Nasso and Volčič, §5')
+        jag=path(jagged_polygon()*.55+LEFT*4.1,BLUE,2,True)
+        koch=path(koch_polygon(0)*.65,BLUE,2,True)
+        osgood=path(2.5*(osgood_polygon(1)-[.5,.5,0])+RIGHT*4.2,TEAL,2,True)
+        self.play(Create(jag),Create(koch),Create(osgood),run_time=1.5)
+        names=VGroup(*[label(t,[x,-2,0],size=26,width=3.7) for t,x in [('Jagged polygon',-4.1),('Koch snowflake',0),('Osgood curve',4.2)]])
+        self.play(FadeIn(names),run_time=.7)
         for n in range(2,7):
-            target=path(3.8*(osgood_polygon(n)-[.5,.5,0]),TEAL,1.3 if n>=5 else 2.2,True)
-            nxt=label(f'Osgood curve: finite approximation {n}',DOWN*3.05,size=28,color=GREY)
-            self.play(ReplacementTransform(c,target),ReplacementTransform(counter,nxt),run_time=1.0)
-            c,counter=target,nxt
-            self.wait(.2)
-        self.wait(2.1);self.still('04a_osgood')
-        self.cue('Finite traces have area 0; the limiting trace has positive area',hold=1.4)
-        self.still('04b_osgood_distinction')
-        self.play(FadeOut(counter),c.animate.scale(.76).shift(UP*.4),run_time=.6)
-        self.cite('Simple closed curve: Munkres, §61, p. 379')
-        self.cue('All of these are simple closed curves',hold=1)
-        conclusion=label('A homeomorphism of curves\ndoes not yet identify their complements.',DOWN*3,size=30)
-        self.play(FadeIn(conclusion),run_time=.6);self.wait(1.4)
-        self.still('05_challenge')
-        self.play(FadeOut(c),FadeOut(conclusion),run_time=.8)
-        self.cite('At least two: Theorem 61.3, p. 379     Full result: Theorem 63.4, p. 390')
-        self.cue('Proof structure',hold=1)
-        self.statement('Step 1: exactly two components.\nUse separation, then exclude a third.\n\nStep 2: the common boundary.',pos=ORIGIN,width=11,size=32,hold=3)
+            self.play(Transform(koch,path(koch_polygon(min(n,5))*.65,BLUE,1.4,True)),Transform(osgood,path(2.5*(osgood_polygon(n)-[.5,.5,0])+RIGHT*4.2,TEAL,1.1,True)),run_time=.75)
+        note=label('Finite approximations shown; the limiting Osgood trace has positive area.',[0,-2.85,0],size=25,width=12.5)
+        self.play(FadeIn(note),run_time=.7);self.wait(3);self.still('04_examples')
+        self.play(*[FadeOut(m) for m in [jag,koch,osgood,names,note]],run_time=.7)
+        self.cite('Munkres, Theorems 61.3, 63.1, 63.2 and 63.4')
+        self.cue('Proof structure',hold=.5)
+        self.statement('Step 1: precisely two components.\n61.3 gives at least two; 63.1 excludes a third.\n\nStep 2: bd W₁ = C = bd W₂.\n63.2 supplies paths avoiding a prescribed arc.',pos=ORIGIN,width=12,size=31,hold=3)
         self.still('07_proof_route')
 
 
@@ -241,12 +211,12 @@ class JordanStatement(TalkScene):
             label('x ∼ y  ⇔  ∃ a connected A ⊆ X with x, y ∈ A.',[0,-.1,0],size=34,width=12),
             label('The equivalence class [x] is a connected component of X.',[0,-.85,0],size=32,width=12),
             label('(covered in class)',[0,-1.45,0],size=23,color=GREY,width=12))
-        self.play(FadeIn(definition),run_time=1);self.wait(6)
+        self.play(FadeIn(definition),run_time=.8);self.wait(2)
         self.still('03_simple_closed_curve')
         self.play(FadeOut(definition),run_time=.8)
         self.cue('Jordan Curve Theorem · Theorem 63.4',hold=1)
         formal=label('Let C ⊂ S² be homeomorphic to S¹.\nS² − C has exactly two components W₁ and W₂,\nand bd W₁ = C = bd W₂.',[0,.6,0],size=37,width=12)
-        self.play(FadeIn(formal),run_time=1.5);self.wait(9)
+        self.play(FadeIn(formal),run_time=1);self.wait(3)
         self.still('06a_formal_theorem')
         self.play(FadeOut(formal),run_time=1)
         center=LEFT*3.3
@@ -437,6 +407,28 @@ class DeformationRetract(TalkScene):
         self.play(FadeIn(purpose),run_time=1);self.wait(2);self.still('16_group_chain')
 
 
+
+class ProofTools(TalkScene):
+    def construct(self):
+        self.cue('The group needed in Step 1',hold=.5)
+        center=LEFT*3.3
+        sphere=sphere_mesh(center,1.8)
+        north=center+1.8*project3([0,0,1]);south=center+1.8*project3([0,0,-1])
+        holes=VGroup(omitted(north),omitted(south))
+        names=VGroup(label('p',north+UP*.25,size=25),label('q',south+DOWN*.25,size=25))
+        self.play(FadeIn(sphere),FadeIn(holes),FadeIn(names),run_time=1.5)
+        self.statement('S² − p − q is homeomorphic\nto ℝ² − {0}.\n\nStereographic projection removes p;\nq becomes the missing plane point.',size=28,hold=2)
+        grid=VGroup(*[Line(center+[x,-1.9,0],center+[x,1.9,0],color=GREY,stroke_width=.6) for x in np.linspace(-1.9,1.9,9)],*[Line(center+[-1.9,y,0],center+[1.9,y,0],color=GREY,stroke_width=.6) for y in np.linspace(-1.9,1.9,9)])
+        self.play(FadeOut(sphere),FadeOut(holes),FadeOut(names),FadeIn(grid),FadeIn(omitted(center)),run_time=1.5)
+        self.wait(3);self.still('16a_punctured_plane')
+        circle=Circle(radius=1,color=BLUE,stroke_width=4).move_to(center)
+        angles=np.linspace(0,TAU,20,endpoint=False)
+        points=VGroup(*[Dot(center+r*np.array([np.cos(t),np.sin(t),0]),radius=.04,color=TEAL) for r in [.5,1.7] for t in angles])
+        self.play(Create(circle),FadeIn(points),run_time=1)
+        self.statement('ℝ² − {0} deformation retracts\nonto S¹ by radial motion.\n\nπ₁(S² − p − q, a) ≅ π₁(S¹) ≅ ℤ\n\nWe use that this group is\ninfinite cyclic.',size=28,hold=1)
+        self.play(*[d.animate.move_to(center+(d.get_center()-center)/np.linalg.norm(d.get_center()-center)) for d in points],run_time=2)
+        self.wait(3);self.still('16_group_chain')
+
 class JordanSeparation(TalkScene):
     def construct(self):
         self.cue('Prerequisite: Jordan separation',hold=1)
@@ -450,37 +442,48 @@ class JordanSeparation(TalkScene):
 
 class LoopTheorem(TalkScene):
     def construct(self):
-        self.cue('Prerequisite: Theorem 63.1(a),(c)',hold=1)
-        self.statement('X = U ∪ V, with U and V open\nU ∩ V = A ∪ B\nA and B disjoint, nonempty, open\n\nα: a → b in U;  β: b → a in V\na ∈ A;  b ∈ B;  f = α ∗ β',pos=ORIGIN,width=11.5,size=31,hold=6)
-        self.still('20d_overlap_hypotheses')
-        self.statement('(a) [f] generates an infinite cyclic\nsubgroup of π₁(X, a).\n\nIn particular, [f] ≠ e.',pos=ORIGIN,width=11.5,size=33,hold=5)
-        self.still('20b_overlap_a')
-        self.statement("γ: a → a' in U;  δ: a' → a in V\na' ∈ A;  g = γ ∗ δ\n\n(c) ⟨[f]⟩ ∩ ⟨[g]⟩ = {e}",pos=ORIGIN,width=11.5,size=32,hold=6)
-        self.still('20c_overlap_c')
+        self.cue('Theorem 63.1: what the two kinds of loops imply',hold=1)
+        self.cite('Munkres, Theorem 63.1(a),(c), p. 385; diagrams adapted from Figures 63.1–63.2')
+        # The lower loop and disconnected A follow the base diagram of Figure 63.2.
+        center=LEFT*3.4
+        a=center+DOWN*1.65;b=center+UP*1.65;ap=center+DOWN*.95
+        t=np.linspace(0,1,121)
+        alpha=np.array([a+[-1.55*np.sin(PI*u),3.3*u,0] for u in t])
+        beta=np.array([b+[1.55*np.sin(PI*u),-3.3*u,0] for u in t])
+        gamma=np.array([a+[-.52*np.sin(PI*u),.7*u,0] for u in t])
+        delta=np.array([ap+[.52*np.sin(PI*u),-.7*u,0] for u in t])
+        strips=VGroup(path(alpha,BLUE,30).set_stroke(opacity=.16),path(beta,GOLD,30).set_stroke(opacity=.16),path(gamma,BLUE,26).set_stroke(opacity=.16),path(delta,GOLD,26).set_stroke(opacity=.16))
+        patches=VGroup(neighborhood(a,.22,TEAL),neighborhood(ap,.22,TEAL),neighborhood(b,.25,YELLOW))
+        labels=VGroup(label('a',a+DOWN*.4,size=25),label("a'",ap+RIGHT*.8,size=25),label('b',b+UP*.4,size=25),label('A',a+LEFT*.7,size=26,color=TEAL),label('A',ap+LEFT*.85,size=26,color=TEAL),label('B',b+RIGHT*.65,size=26,color=YELLOW),label('U',center+LEFT*2,size=29,color=BLUE),label('V',center+RIGHT*2,size=29,color=GOLD))
+        self.play(FadeIn(strips),Create(patches),FadeIn(labels),run_time=1.5)
+        self.statement('X = U ∪ V, with U and V open\nU ∩ V = A ∪ B\nA, B disjoint, nonempty, open\n\nα: a → b in U; β: b → a in V\na ∈ A; b ∈ B; f = α ∗ β',size=26,hold=3)
+        fa=self.trace(alpha,BLUE,2);fb=self.trace(beta,GOLD,2)
+        flabels=VGroup(label('α',center+[-1.9,.7,0],size=27,color=BLUE),label('β',center+[1.9,.7,0],size=27,color=GOLD))
+        self.play(FadeIn(flabels),run_time=.7)
+        caption=label('Schematic open strips; A may be disconnected.',center+DOWN*2.6,size=21,width=5.9,color=GREY)
+        self.play(FadeIn(caption),run_time=.7);self.wait(3);self.still('20d_overlap_hypotheses')
+        self.statement('(a) ⟨[f]⟩ is infinite cyclic.\n\n[f]<sup>m</sup> ≠ e for every integer m ≠ 0.\n\nNo nonzero repetition of f\ncontracts to the constant loop.',size=28,hold=3)
+        traveler=Dot(a,color=YELLOW)
+        self.play(FadeIn(traveler),run_time=.6)
+        self.play(MoveAlongPath(traveler,path(np.vstack([alpha,beta]),BLUE)),run_time=3,rate_func=linear)
+        self.play(FadeOut(traveler),run_time=.6);self.wait(3);self.still('20b_overlap_a')
+        self.statement("γ: a → a' in U; δ: a' → a in V\na' ∈ A; g = γ ∗ δ\n\n(c) ⟨[f]⟩ ∩ ⟨[g]⟩ = {e}\n\nA common power can only be e.\nThis does not assert [g] = e.",size=27,hold=3)
+        self.play(fa.animate.set_stroke(opacity=.3),fb.animate.set_stroke(opacity=.3),run_time=.7)
+        self.trace(gamma,BLUE,1.5);self.trace(delta,GOLD,1.5)
+        self.play(FadeIn(label('γ',a+[-.78,.3,0],size=24,color=BLUE)),FadeIn(label('δ',a+[.78,.3,0],size=24,color=GOLD)),run_time=.7)
+        self.wait(3);self.still('20c_overlap_c')
 
 
 class ArcNonseparation(TalkScene):
     def construct(self):
-        self.cue('Arcs and their complements',hold=1)
-        interval=Line([-5.5,-2,0],[-1.1,-2,0],color=GOLD,stroke_width=4)
-        left=np.array([-3.3,0,0]);gap=.34
-        apts=curve_points(gap,TAU-gap)*.75+left
-        arc=path(apts,BLUE,5)
-        self.play(Create(interval),Create(arc),run_time=1.3)
-        self.play(FadeIn(VGroup(label('0',[-5.5,-2.4,0],size=26),label('1',[-1.1,-2.4,0],size=26),label('D',left+[.1,1.7,0],size=28,color=BLUE))),run_time=.8)
-        self.statement('An arc D is homeomorphic\nto [0, 1].\n\nh: [0, 1] → D\nContinuous bijection\nwith continuous inverse',size=29,hold=2.6)
-        t=ValueTracker(0)
-        domain=always_redraw(lambda:Dot(interval.point_from_proportion(t.get_value()),color=GOLD))
-        image=always_redraw(lambda:Dot(curve_point(gap+t.get_value()*(TAU-2*gap))*.75+left,color=YELLOW))
-        self.play(FadeIn(domain),FadeIn(image),run_time=.8)
-        self.play(t.animate.set_value(1),run_time=2.5,rate_func=linear)
-        self.play(FadeIn(VGroup(label('h(0)',apts[0]+RIGHT*.5+UP*.18,size=22),label('h(1)',apts[-1]+RIGHT*.5+DOWN*.18,size=22))),run_time=.8)
-        self.wait(1.95);self.still('17a_arc_definition')
-        self.cite('Munkres, §61, p. 379; Theorem 63.2, p. 389; §25 for local path connectedness')
-        self.cue('Theorem 63.2: an arc does not separate S².',hold=1.3)
-        self.statement('S² − D is connected.\n\nD is compact, hence closed.\nIts complement is open in S².\n\nOpen subsets of S² are\nlocally path connected.\nConnected ⇒ path connected.',size=27,hold=3)
-        self.trace([left,left+RIGHT*2.5],YELLOW,2.5)
-        self.wait(1.95);self.still('17_arc_nonseparation')
+        self.cue('The path existence result used in both steps',hold=.5)
+        center=LEFT*3.2
+        arc=path(curve_points(.35,TAU-.35)*.8+center,BLUE,5)
+        self.play(Create(arc),run_time=1.2)
+        self.statement('An arc D is homeomorphic to [0, 1].\n\nTheorem 63.2: S² − D is connected.\n\nIt is open and locally path connected;\ntherefore it is path connected.',size=27,hold=2)
+        self.cite('Munkres, Theorem 63.2, p. 389; §25 for local path connectedness')
+        self.trace([center+[-.7,-.3,0],center+[.4,.15,0],center+[2.3,0,0]],YELLOW,2)
+        self.wait(3);self.still('17_arc_nonseparation')
 
 
 class TwoArcs(TalkScene):
@@ -567,7 +570,7 @@ class NoThirdComponent(TalkScene):
         self.clear_statement()
         self.play(*[FadeOut(m) for m in [sphere,schematic,dots,names,fa,fb,ga,gb,leg,component_labels]],run_time=1.5)
         self.cue('π₁(X, a) is infinite cyclic',hold=1)
-        self.statement('[f] ≠ e and [g] ≠ e\n\nThere exist m, k ∈ ℤ − {0} with\n[f]<sup>m</sup> = [g]<sup>k</sup> ≠ e.',pos=ORIGIN,width=11.5,size=35,hold=6)
+        self.statement('Let h generate π₁(X, a).\n[f] = h<sup>r</sup>, [g] = h<sup>s</sup>, with r, s ≠ 0.\n\nTake m = s and k = r. Then\n[f]<sup>m</sup> = h<sup>rs</sup> = [g]<sup>k</sup> ≠ e.',pos=ORIGIN,width=11.5,size=32,hold=6)
         self.still('22_common_powers')
         self.statement('But 63.1(c), using (A₁ ∪ A₂) and B, gives\n\n⟨[f]⟩ ∩ ⟨[g]⟩ = {e}.\n\nThe common nonidentity power contradicts this.',pos=ORIGIN,width=11.5,size=31,hold=6)
         self.still('22_integer_contradiction')
@@ -579,12 +582,15 @@ class NoThirdComponent(TalkScene):
 class CommonBoundary(TalkScene):
     def construct(self):
         self.cue('Exactly two is proved. Now show bd W₁ = C = bd W₂.',hold=1)
-        shift=LEFT*2.7;scale=.95
-        pts=curve_points()*scale+shift
+        shift=LEFT*3.2+DOWN*.45;scale=.85
+        angle=PI/2-.65
+        rotation=np.array([[np.cos(angle),np.sin(angle),0],[-np.sin(angle),np.cos(angle),0],[0,0,1]])
+        place=lambda pts:np.asarray(pts) @ rotation*scale+shift
+        pts=place(curve_points())
         fill=path(pts,TEAL,0,True).set_fill(TEAL,.12)
         outline=path(pts,BLUE,4)
         self.play(FadeIn(fill),Create(outline),run_time=2)
-        self.play(FadeIn(VGroup(chart_tag(),label('W₁',[-3.3,-1,0],color=TEAL),label('W₂',[-5.1,1.5,0],color=GOLD))),run_time=.8)
+        self.play(FadeIn(VGroup(chart_tag(),label('W₁',[-3.5,-1.5,0],color=TEAL),label('W₂',[-5.2,.8,0],color=GOLD))),run_time=.8)
         self.cite('MATH409 Homework 3, Problem 1(c)     Munkres 63.4, Step 2')
         self.statement('Homework 3, Problem 1(c)\nU open ⇔ bd U = Ū − U.\n\nW₁ and W₂ are open, so\nbd Wᵢ = W̄ᵢ − Wᵢ.\n\nEvery point off C has a\nneighborhood in one component.',size=27,hold=7)
         self.still('22b_boundary_homework')
@@ -594,31 +600,33 @@ class CommonBoundary(TalkScene):
         self.play(FadeOut(balls),run_time=.8)
         self.cite(CITATIONS['CommonBoundary'])
         self.cue('Fix x ∈ C and an open neighborhood U of x.',hold=2)
-        d=boundary_example(.24,.7);x=d['x']*scale+shift
+        d=boundary_example(.24,.7);x=place(d['x'])
         nb=neighborhood(x,.7*scale)
-        short=path(d['short']*scale+shift,BLUE,7);long=path(d['long']*scale+shift,GOLD,4)
-        xl=label('x',x+[-.6,.85,0],size=26)
-        ul=label('U',x+[.7,.65,0],size=27)
+        short=path(place(d['short']),BLUE,7);long=path(place(d['long']),GOLD,4)
+        xl=label('x',x+[.15,-.38,0],size=26)
+        ul=label('U',x+[.75,.45,0],size=27)
         self.play(Create(nb),FadeIn(Dot(x,color=WHITE)),FadeIn(xl),FadeIn(ul),run_time=1.5)
         self.play(Create(long),Create(short),FadeOut(outline),run_time=2)
-        self.play(FadeIn(VGroup(label('C₁',x+[.7,.25,0],size=25,color=BLUE),label('C₂',[-4.8,-1.4,0],size=25,color=GOLD))),run_time=.8)
+        self.play(FadeIn(VGroup(label('C₁',x+[.7,.25,0],size=25,color=BLUE),label('C₂',[-4.8,-1.8,0],size=25,color=GOLD))),run_time=.8)
         self.statement('Choose a short arc C₁ ⊂ U\nwith x in its relative interior.\nC₂ is the remaining arc.\n\nC = C₁ ∪ C₂',size=28,hold=6)
         self.still('23_short_arc')
         self.statement('S² − C₂ is path connected.\n\nChoose a path from W₁ to W₂\nthat avoids C₂.\n\nAny crossing of C must then\nlie in C₁, hence in U.',size=27,hold=6)
-        route=self.trace(d['route']*scale+shift,WHITE,7)
-        y=d['y']*scale+shift
+        endpoints=VGroup(Dot(place(d['a']),color=WHITE),Dot(place(d['b']),color=WHITE),label('a',place(d['a'])+[-.4,-.3,0],size=25),label('b',place(d['b'])+[-.4,.15,0],size=25))
+        self.play(FadeIn(endpoints),run_time=.7)
+        route=self.trace(place(d['route']),WHITE,7)
+        y=place(d['y'])
         cross=Dot(y,radius=.085,color=YELLOW).set_stroke(BG,width=2)
         yl=label('y',y+[-.45,-.5,0],size=29,color=YELLOW)
         leader=Line(y+[-.06,-.06,0],y+[-.3,-.34,0],color=YELLOW,stroke_width=1)
         self.play(FadeIn(cross),FadeIn(yl),Create(leader),run_time=1)
         self.statement('At an exit from W₁,\ny ∈ bd W₁.\n\nThe path avoids C₂, so\ny ∈ bd W₁ ∩ C₁ ⊂ U.\n\ny need not equal x.',size=29,hold=7)
         self.still('24_boundary_crossing')
-        self.play(FadeOut(route),FadeOut(cross),FadeOut(yl),FadeOut(leader),run_time=1)
+        self.play(FadeOut(route),FadeOut(cross),FadeOut(yl),FadeOut(leader),FadeOut(endpoints),run_time=1)
         for span,rad in [(.14,.43),(.08,.26)]:
             d=boundary_example(span,rad)
-            self.play(Transform(nb,neighborhood(x,rad*scale)),Transform(short,path(d['short']*scale+shift,BLUE,7)),Transform(long,path(d['long']*scale+shift,GOLD,4)),run_time=2)
-            route=self.trace(d['route']*scale+shift,WHITE,4)
-            dot=Dot(d['y']*scale+shift,color=YELLOW,radius=.075)
+            self.play(Transform(nb,neighborhood(x,rad*scale)),Transform(short,path(place(d['short']),BLUE,7)),Transform(long,path(place(d['long']),GOLD,4)),run_time=2)
+            route=self.trace(place(d['route']),WHITE,4)
+            dot=Dot(place(d['y']),color=YELLOW,radius=.075)
             self.play(FadeIn(dot),run_time=.7);self.wait(2)
             self.play(FadeOut(route),FadeOut(dot),run_time=.7)
         self.cite('HW3 boundary definition; Munkres §17 closure criterion; Thm. 63.4, pp. 391–392')
@@ -676,6 +684,75 @@ class WindingApplication(TalkScene):
         self.still('29a_motion_planning')
 
 
+
+class ComplexAnalysis(TalkScene):
+    def construct(self):
+        self.cue('Application 1: complex analysis',hold=1)
+        center=LEFT*3.3;pts=curve_points()*.8+center
+        curve=path(pts,BLUE,4)
+        fill=path(pts,TEAL,0,True).set_fill(TEAL,.12)
+        q=center+[-.3,-.25,0];outside=center+[2.05,-.5,0]
+        self.play(Create(curve),FadeIn(fill),run_time=1.6)
+        self.play(FadeIn(VGroup(Dot(q,color=YELLOW),label('q',q+DOWN*.3,size=26),label('n(C, q): winding number',center+UP*2.25,size=25,width=5.7),label('n(C, q) = 1',center+DOWN*2.25,size=26,color=TEAL),Dot(outside,color=GOLD),label('0',outside+DOWN*.35,size=26,color=GOLD))),run_time=.8)
+        self.statement('For a positively oriented,\npiecewise smooth Jordan curve C:\nn(C, q) = 1 inside, 0 outside.\n\nIf F is holomorphic on a neighborhood\nof C and its interior, and q is inside,\n\n∮<sub>C</sub> F(z)/(z − q) dz = 2πi F(q).',size=25,hold=3)
+        point=Dot(pts[0],color=YELLOW,radius=.065)
+        self.play(FadeIn(point),run_time=.6);self.play(MoveAlongPath(point,curve),run_time=5,rate_func=linear)
+        self.play(FadeOut(point),run_time=.6)
+        self.wait(3);self.still('29_complex_analysis')
+
+
+class GraphicsApplication(TalkScene):
+    def construct(self):
+        self.cue('Application 2: computational geometry and graphics',hold=1)
+        center=LEFT*3.4
+        pts=np.array([[-1.6,-1.1,0],[.9,-1.5,0],[1.7,.4,0],[.6,1.5,0],[-1.5,.9,0]])+center
+        boundary=path(pts,BLUE,4,True)
+        self.play(Create(boundary),run_time=1.3)
+        q=center;hit=center+[1.7-(.4/1.9)*.8,0,0]
+        self.play(FadeIn(Dot(q,color=YELLOW)),FadeIn(label('q',q+DOWN*.3,size=25)),Create(Line(q,center+[2.5,0,0],color=YELLOW,stroke_width=2)),run_time=1)
+        self.play(FadeIn(Dot(hit,color=GOLD)),run_time=.7)
+        self.statement('For a simple polygon and q off its boundary:\n\nA transverse ray avoiding vertices\nhas an odd number of crossings inside,\nand an even number outside.\n\nThe nonzero winding fill rule\nselects the interior.',size=26,hold=3)
+        fill=path(pts,TEAL,0,True).set_fill(TEAL,.25)
+        self.play(FadeIn(fill),run_time=1.5)
+        self.play(FadeIn(label('1 crossing: inside',center+DOWN*2.2,size=27,color=TEAL)),run_time=.8)
+        self.wait(3);self.still('29_graphics')
+
+
+class RoboticsApplication(TalkScene):
+    def construct(self):
+        self.cue('Application 3: planar motion planning',hold=1)
+        center=LEFT*3.3
+        pts=np.array([[-1.25,-1.1,0],[1.25,-1.1,0],[1.25,1.1,0],[-1.25,1.1,0]])+center
+        obstacle=path(pts,BLUE,4,True).set_fill(TEAL,.18)
+        self.play(Create(obstacle),run_time=1.2)
+        self.statement('Model a point robot in ℝ².\nAn obstacle is a simple polygon\ntogether with its interior.\n\nEvery continuous path from the\nexterior to the interior meets\nthe polygon boundary.',size=27,hold=2)
+        start=center+[-2,-1.7,0];finish=center+[2,1.7,0]
+        blocked=path([start,center],RED,3)
+        self.play(Create(blocked),run_time=1.3)
+        self.play(FadeIn(label('Crosses the boundary',center+DOWN*2.3,size=24,color=RED)),run_time=.7)
+        route=path([start,center+[-2,1.7,0],finish],YELLOW,3)
+        robot=Dot(start,color=YELLOW,radius=.09)
+        self.play(FadeIn(robot),run_time=.6)
+        self.play(Create(route),MoveAlongPath(robot,route),run_time=4,rate_func=linear)
+        self.wait(3);self.still('29_robotics')
+
+
+class SegmentationApplication(TalkScene):
+    def construct(self):
+        self.cue('Application 4: image segmentation',hold=1)
+        center=LEFT*3.3;pts=curve_points()*.78+center
+        picture=Rectangle(width=4.5,height=4,stroke_color=GREY,stroke_width=1,fill_color='#222222',fill_opacity=1).move_to(center)
+        object_shape=path(pts,'#999999',0,True).set_fill('#999999',1)
+        self.play(FadeIn(picture),FadeIn(object_shape),run_time=1.3)
+        contour=path(pts,BLUE,4,True)
+        self.play(Create(contour),run_time=2)
+        self.statement('When a detected contour C is\na simple closed curve, it separates\nthe object region from the background.\n\nMask M(q) = 1 inside C,\nM(q) = 0 outside C.\n\nFinding C requires an image model.',size=27,hold=3)
+        self.play(object_shape.animate.set_fill(TEAL,.7),run_time=1.5)
+        self.play(FadeIn(VGroup(label('1',center,size=35),label('0',center+[1.8,1.5,0],size=35))),run_time=.7)
+        self.play(FadeIn(label('Illustrative contour and mask',center+DOWN*2.4,size=23,color=GREY)),run_time=.7)
+        self.wait(3);self.still('29_segmentation')
+
+
 class Closing(TalkScene):
     def construct(self):
         self.remove(self.source_line)
@@ -683,7 +760,7 @@ class Closing(TalkScene):
         entries=[
             ('Topology','Munkres · Topology, 2nd ed.\n§§52–54, 58–59, 61, 63, 65'),
             ('Examples','Vuorinen (2003), §2.25(1) · Koch snowflake\nOsgood (1903) · A Jordan Curve of Positive Area\nNasso and Volčič · Area-filling curves, §5'),
-            ('Applications','W3C · SVG 2, §13.4.2\nLaValle (2006) · Planning Algorithms, §6.2'),
+            ('Applications','NIST DLMF · §1.9(iii); W3C · SVG 2\nLaValle · Planning Algorithms, §6.2\nChan, Sandberg and Vese (2000)'),
             ('Software','The Manim Community Developers\nManim v0.22.1 · manim.community\ngithub.com/ManimCommunity/manim'),
             ('Animations','Bilol Abdilxayev · math-animations\ngithub.com/x2lol/math-animations'),
         ]

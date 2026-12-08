@@ -4,7 +4,7 @@ Mathematical animations by Bilol Abdilxayev, made with [Manim Community](https:/
 
 ## Jordan Curve Theorem
 
-The first project illustrates the proof in Munkres, *Topology*, §63, for a MATH409 presentation. It includes stereographic projection, deformation retraction, the fundamental group calculation, Jordan separation, the third component contradiction and the common boundary argument.
+The first project illustrates the proof in Munkres, *Topology*, §63, for a MATH409 presentation. The main sequence emphasizes Theorem 63.1, the third component contradiction and the common boundary argument. A short fundamental group calculation replaces lengthy recollection. Four application slides cover complex analysis, graphics, robotics and image segmentation.
 
 See [the project instructions](jordan-curve/README.md) for setup and rendering, and [the references](jordan-curve/REFERENCES.md) for mathematical sources.
 
